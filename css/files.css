@@ -1,0 +1,152 @@
+/* ==========================================================
+   files.css — 详情页「附件资料」区块
+   浅色极简 + 浅绿强调，延续 detail.css / issue.css 视觉语言。
+   附件卡片：PDF 徽章 + 文件名/说明 + 预览（内嵌展开）/ 下载。
+   注意：.file-item 复用了 .reveal 的滚动入场，因此这里保留
+   opacity/transform/filter 的过渡（与 reveal.css 一致的缓动），
+   hover 只做 box-shadow 微反馈，避免 transform 过渡互相打架。
+   ========================================================== */
+
+.files {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.file-item {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition:
+    opacity .7s cubic-bezier(.22, 1, .36, 1),
+    transform .7s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .28s ease;
+}
+.file-item:hover {
+  box-shadow: 0 18px 40px -22px rgba(22, 105, 84, .28);
+}
+
+/* 关键：.file-item 同时是 .reveal 时，覆盖 reveal.css 的 transition，
+   保留入场需要的 opacity/transform，并补上 hover 的 box-shadow 过渡 */
+html.js .reveal.file-item {
+  transition:
+    opacity .7s cubic-bezier(.22, 1, .36, 1),
+    transform .7s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .28s ease;
+}
+
+.file-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  flex-wrap: wrap;
+}
+
+/* PDF 徽章：红色调（PDF 惯例），浅绿主题里的一个点睛 */
+.file-icon {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  color: #fff;
+  background: linear-gradient(140deg, #ff9a86, #ef5a4a);
+  box-shadow: 0 6px 14px -6px rgba(239, 90, 74, .5);
+}
+
+.file-info {
+  flex: 1 1 200px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.file-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.file-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.file-actions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 8px;
+}
+
+.file-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: .22s ease;
+}
+/* 预览：主绿实心按钮 */
+.file-btn--view {
+  background: linear-gradient(120deg, #0b9d7d, #08775f);
+  color: #fff;
+  border: 0;
+  box-shadow: 0 6px 14px rgba(8, 119, 95, .22);
+}
+.file-btn--view:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(8, 119, 95, .3);
+}
+/* 下载：描边按钮 */
+.file-btn--dl {
+  background: transparent;
+  color: var(--green);
+  border: 1px solid var(--line);
+}
+.file-btn--dl:hover {
+  background: #e9f7f1;
+}
+
+/* 内嵌预览区：首次点「预览」才加载 iframe */
+.file-viewer {
+  border-top: 1px solid var(--line);
+  background: #f6faf8;
+}
+.file-viewer iframe {
+  display: block;
+  width: 100%;
+  height: 560px;
+  border: 0;
+  background: #fff;
+}
+
+/* 暗色模式 */
+body.dark .file-item {
+  background: rgba(18, 46, 42, .6);
+}
+body.dark .file-name { color: #e1f4ed; }
+body.dark .file-viewer { background: #0f2622; }
+body.dark .file-btn--dl { color: #7fe0c4; border-color: #2a5a4e; }
+body.dark .file-btn--dl:hover { background: #163c35; }
+
+/* 响应式 */
+@media (max-width: 700px) {
+  .file-head { gap: 10px; padding: 14px; }
+  .file-actions { width: 100%; justify-content: flex-end; }
+  .file-viewer iframe { height: 420px; }
+}

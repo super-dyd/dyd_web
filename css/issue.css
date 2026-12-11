@@ -1,0 +1,107 @@
+/* 问题与解决升级版：浅色高级渐变 + 关键词高亮 + 动效
+   在 detail.css 之后加载，覆盖旧的问题卡片样式 */
+.issue-list{display:flex;flex-direction:column;gap:16px;margin-top:18px}
+
+.issue{
+  border:1px solid rgba(30,120,100,.1);
+  border-radius:18px;
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbfa 100%);
+  padding:20px 22px;
+  box-shadow:0 12px 30px -20px rgba(22,105,84,.2);
+  transition:transform .3s cubic-bezier(.2,.75,.25,1),box-shadow .3s;
+  animation:issueIn .6s cubic-bezier(.2,.75,.25,1) both
+}
+.issue:nth-child(2){animation-delay:.07s}
+.issue:nth-child(3){animation-delay:.14s}
+.issue:nth-child(4){animation-delay:.21s}
+.issue:hover{transform:translateY(-2px);box-shadow:0 20px 44px -24px rgba(22,105,84,.3)}
+
+@keyframes issueIn{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:none}
+}
+
+.issue-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.issue-head h3{font-size:16.5px;font-weight:800;letter-spacing:-.2px;margin:0}
+
+.issue-body{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+.issue-part{
+  position:relative;
+  padding:16px 17px 17px;
+  border-radius:14px;
+  border:1px solid;
+  overflow:hidden
+}
+.issue-problem{
+  background:linear-gradient(160deg,#fbf8f5 0%,#f5efe9 100%);
+  border-color:#ece1d6
+}
+.issue-fix{
+  background:linear-gradient(160deg,#f5fbf8 0%,#ebf5ef 100%);
+  border-color:#d9eae1
+}
+
+.issue-tag{
+  display:inline-block;
+  font-size:9.5px;
+  font-weight:800;
+  letter-spacing:.8px;
+  padding:3px 8px;
+  border-radius:99px;
+  margin-bottom:10px;
+  color:#8b7565;
+  background:#f1e7de
+}
+.issue-fix .issue-tag{color:#4f7a6d;background:#e2f0ea}
+
+/* 关键词：低饱和渐变文字 + 极缓流光 */
+.issue-key{
+  display:block;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:-.2px;
+  margin:0 0 10px;
+  background:linear-gradient(100deg,#3d3732,#86746a,#3d3732);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:keyFlow 8s linear infinite
+}
+.issue-fix .issue-key{
+  background:linear-gradient(100deg,#1f5b4b,#379a7c,#1f5b4b);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent
+}
+
+@keyframes keyFlow{
+  to{background-position:200% center}
+}
+
+.issue-part p{font-size:13px;line-height:1.9;color:#5d746d;margin:0}
+.issue-fix p{color:#46695f}
+
+/* 暗色 */
+body.dark .issue{
+  background:linear-gradient(180deg,#122e2a,#0f2622);
+  border-color:rgba(145,220,195,.12)
+}
+body.dark .issue-problem{background:linear-gradient(160deg,#241f1b,#211c18);border-color:#3a2f28}
+body.dark .issue-fix{background:linear-gradient(160deg,#112a25,#0e241f);border-color:#23463d}
+body.dark .issue-part p{color:#a2c2b8}
+body.dark .issue-problem .issue-tag{color:#c0a793;background:#33281f}
+body.dark .issue-fix .issue-tag{color:#9bd0bd;background:#1d3d34}
+body.dark .issue-problem .issue-key{background:linear-gradient(100deg,#d8c8bc,#a58873,#d8c8bc);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+body.dark .issue-fix .issue-key{background:linear-gradient(100deg,#9bd0bd,#5fb79b,#9bd0bd);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+
+@media (max-width:700px){
+  .issue-body{grid-template-columns:1fr}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .issue,.issue-key{animation:none !important}
+  .issue{transition:none !important}
+}

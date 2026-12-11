@@ -69,7 +69,8 @@ document.addEventListener("click", e => {
   const emptyLink = e.target.closest("[data-link-empty]");
   if (emptyLink) {
     e.preventDefault();
-    toast("该链接待补充，替换为真实地址后即可跳转。");
+    const label = emptyLink.dataset.label || "";
+    toast(/源码|代码/.test(label) ? "源码暂未提供" : "该链接待补充，替换为真实地址后即可跳转。");
     return;
   }
 
@@ -118,7 +119,7 @@ document.addEventListener("click", e => {
   if (honor) {
     const h = PORTFOLIO_DATA.honors.find(x => x.id === honor.dataset.honor);
     if (h) {
-      openModal(h.title, `<p>${esc(h.description)}</p><p>获奖时间：${esc(h.date)}　·　级别：${esc(h.level)}<br>参赛角色：${esc(h.role)}</p>${h.image ? `<img class="modal-media" src="${esc(h.image)}" alt="证书图片">` : '<div class="empty">证书图片位置预留：在 honors 对应数据的 image 字段填写图片路径。</div>'}`);
+      openModal(h.title, `<div class="honor-detail"><div class="honor-detail-meta"><span>${esc(h.level)}</span><span>${esc(h.roleType)}</span><span>${esc(h.type)}</span><span>${esc(h.result)}</span></div><section class="hd-block"><h4>简介</h4><p>${esc(h.description)}</p></section><section class="hd-block"><h4>能力锻炼</h4><p>${esc(h.growth)}</p></section><section class="hd-block"><h4>不足与复盘</h4><p>${esc(h.reflection)}</p></section>${h.image ? `<img class="modal-media" src="${esc(h.image)}" alt="证书图片">` : ""}</div>`);
     }
     return;
   }
@@ -148,8 +149,7 @@ document.getElementById("menuToggle").addEventListener("click", () => {
 
 // 明暗主题切换
 document.getElementById("themeToggle").addEventListener("click", () => {
-  document.body.classList.toggle("dark");
-  document.getElementById("themeToggle").textContent = document.body.classList.contains("dark") ? "☾" : "☼";
+  toast("深浅主题切换暂未实现");
 });
 
 // 顶部下载按钮：先切到简历视图再下载

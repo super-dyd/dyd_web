@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2faf7">
+<meta name="description" content="个人作品集网站：一个纯静态、零框架、数据驱动的个人门户，内置暗色模式、滚动动效、目录导航与附件系统。">
+<title>个人作品集网站 | 杜易达作品集</title>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../../css/main.css">
+<link rel="stylesheet" href="../../css/detail.css">
+<link rel="stylesheet" href="../../css/issue.css">
+<link rel="stylesheet" href="../../css/files.css">
+<link rel="stylesheet" href="../../css/reveal.css">
+</head>
+<body class="detail-page">
+<header><div class="container nav">
+  <a class="brand" href="../../index.html"><span class="brand-mark"><img src="../../images/logo.png" alt="杜易达" onerror="this.remove()"><span class="brand-fallback">↗</span></span>杜易达 <small>PORTFOLIO</small></a>
+  <a class="detail-back" href="../../index.html#projects">← 返回作品集</a>
+</div></header>
+
+<main class="container">
+  <section class="case-hero">
+    <div class="reveal-group">
+      <div class="eyebrow reveal">PROJECT CASE STUDY · 2026</div>
+      <h1 class="reveal">个人作品集网站</h1>
+      <p class="case-slogan reveal">把自己做成一个网站——让作品、荣誉与成长，在一个入口里被看见。</p>
+      <p class="case-meta--plain reveal">前端 · 独立开发　·　2026　·　个人作品集<a href="../../index.html">在线体验 ↗</a><a href="#" data-tip="源码暂未公开">查看源码 ↗</a></p>
+      <div class="rating detail-rating reveal" aria-label="挑战指数 2.0 / 5"><span class="rating-label">挑战指数</span><span class="rating-stars" style="--rating:40%" aria-hidden="true"><span class="rating-base"><i></i><i></i><i></i><i></i><i></i></span><span class="rating-fill"><i></i><i></i><i></i><i></i><i></i></span></span><span class="rating-value">2.0</span></div>
+    </div>
+  </section>
+
+  <div class="case-layout">
+    <aside class="toc-col"><nav class="toc" id="toc" aria-label="目录"></nav></aside>
+
+    <article class="case">
+      <section class="case-section" id="why">
+        <div class="reveal-group">
+          <h2 class="reveal" data-toc="背景与痛点"><span class="num">01</span>背景与痛点</h2>
+          <p class="reveal">作品、竞赛、简历散落在不同平台——有的在 GitHub，有的在云盘，有的只存在聊天记录里。每次想向别人「介绍自己」，都要临时拼凑一份材料，既费时，又难以完整地展示成长脉络。</p>
+          <p class="reveal">更本质的问题是：<strong>个人表达不该依赖某个平台的模板</strong>。平台的排版、权限与生命周期都不在自己手里，而一个独立的个人网站，才是真正属于自己、可长期沉淀的「数字名片」。它既能承载作品，也能承载审美——网页本身，就是一件作品。</p>
+          <p class="reveal">于是有了这个网站：<strong>一个纯静态、零框架、可自由部署</strong>的个人门户，把项目、荣誉、简历与联系方式，统一收拢到一个浅色极简的界面里。</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="how">
+        <div class="reveal-group">
+          <h2 class="reveal" data-toc="核心机制"><span class="num">02</span>核心机制</h2>
+          <p class="reveal">网站只有一条主线——<strong>内容与结构分离，数据驱动渲染</strong>。所有的项目、荣誉、简历、联系方式，都集中写在 <code>js/data.js</code> 的一份数据对象里；页面结构固定不变，新增一个项目、改一段简介，只需动这一份数据，无需触碰任何 HTML。</p>
+          <figure class="case-figure reveal">
+            <img loading="lazy" src="screenshots/home.webp" alt="首页首屏：Hero 主视觉与精选项目卡片">
+            <figcaption>图 1 · 首页首屏：从自我介绍到精选项目，一个入口看清全貌</figcaption>
+          </figure>
+          <p class="reveal">交互同样被拆成职责清晰的小模块：<strong>数据</strong>（data.js）、<strong>工具与 SVG 占位</strong>（core.js）、<strong>渲染</strong>（render.js）、<strong>交互</strong>（app.js）。顶部导航在同一页面内切换视图、不刷新；每个项目又各有一张独立详情页，可单独分享、可被搜索引擎收录。</p>
+          <p class="reveal">视觉上刻意追求「干净但不空洞」：浅色底、浅绿强调色、近黑墨绿文字，滚动时有渐显与悬停微反馈，暗色模式一键切换——让「浏览作品」这件事本身，也有高级而克制的质感。</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="tech">
+        <div class="reveal-group">
+          <h2 class="reveal" data-toc="技术选型"><span class="num">03</span>技术选型</h2>
+          <p class="reveal">选型的原则只有一条——<strong>在零依赖的前提下，把体验做满</strong>。不用框架、不用构建工具、不用后端，只用原生 HTML / CSS / JavaScript。这样任意静态托管（如 GitHub Pages）都能直接部署，双击 <code>index.html</code> 也能离线预览，没有「环境跑不起来」的负担。</p>
+          <p class="reveal">复杂的功能用「轻量手段」实现：暗色模式靠 CSS 变量 + 一行预判脚本避免闪烁；滚动渐显用 <code>IntersectionObserver</code>，并尊重系统的「减弱动效」偏好；目录高亮、附件预览、图片懒加载，都是几十行原生脚本解决，不引入任何第三方库。</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="challenge">
+        <div class="reveal-group">
+          <h2 class="reveal" data-toc="问题与解决"><span class="num">04</span>问题与解决</h2>
+          <div class="issue-list">
+            <div class="issue reveal">
+              <div class="issue-head">
+                <h3>目录高亮「最后一项划不到」</h3>
+                <span class="ch-level" aria-label="难度 2 / 5"><span class="ch-label">难度</span><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+              </div>
+              <div class="issue-body">
+                <div class="issue-part issue-problem">
+                  <span class="issue-tag">问题 &amp; 原因</span>
+                  <span class="issue-key">顶部切换线</span>
+                  <p>最初用「标题滚到视口顶部某像素才切换」来高亮目录。但页面末尾的章节内容较短，标题永远滚不到顶部那条线，导致最后两个菜单项无法被激活，菜单停在倒数第三项。</p>
+                </div>
+                <div class="issue-part issue-fix">
+                  <span class="issue-tag">解决</span>
+                  <span class="issue-key">底部触发</span>
+                  <p>改用「视口底部往上 160px」作为切换线：只要某章节标题越过了这条线，就把它设为当前项；滚到底部时再强制兜底选中最后一项。短内容也能正确高亮，目录始终与阅读位置同步。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="issue reveal">
+              <div class="issue-head">
+                <h3>内容频繁改动，却要反复改 HTML</h3>
+                <span class="ch-level" aria-label="难度 2 / 5"><span class="ch-label">难度</span><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+              </div>
+              <div class="issue-body">
+                <div class="issue-part issue-problem">
+                  <span class="issue-tag">问题 &amp; 原因</span>
+                  <span class="issue-key">内容耦合结构</span>
+                  <p>作品集要长期维护：项目会新增、简介会修改、荣誉会更新。若内容和页面结构写死在一起，每次改动都要在层层 HTML 里翻找，既慢又容易改错。</p>
+                </div>
+                <div class="issue-part issue-fix">
+                  <span class="issue-tag">解决</span>
+                  <span class="issue-key">数据驱动</span>
+                  <p>把项目、荣誉、简历全部收敛到一份 <code>data.js</code> 数据对象，渲染函数统一读取并生成卡片。新增一个项目 = 在数组里加一条对象，界面自动更新，维护成本降到最低。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="issue reveal">
+              <div class="issue-head">
+                <h3>PDF 附件如何在线预览又真能下载</h3>
+                <span class="ch-level" aria-label="难度 1 / 5"><span class="ch-label">难度</span><i class="on"></i><i></i><i></i><i></i><i></i></span>
+              </div>
+              <div class="issue-body">
+                <div class="issue-part issue-problem">
+                  <span class="issue-tag">问题 &amp; 原因</span>
+                  <span class="issue-key">静态站没有后端</span>
+                  <p>纯静态站没有服务端来「生成」预览，也不能依赖第三方服务。同时要注意：跨域资源上的 <code>download</code> 属性会被浏览器忽略，变成直接打开。</p>
+                </div>
+                <div class="issue-part issue-fix">
+                  <span class="issue-tag">解决</span>
+                  <span class="issue-key">内置查看器 + 同源下载</span>
+                  <p>预览用 <code>&lt;iframe&gt;</code> 借浏览器内置 PDF 查看器，首次点击才懒加载 <code>src</code>；下载则保证 PDF 与页面同源，<code>download</code> 属性即可真正触发下载。零依赖实现「可看、可下」。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="result">
+        <div class="reveal-group">
+          <h2 class="reveal" data-toc="成果与复盘"><span class="num">05</span>成果与复盘</h2>
+          <p class="reveal">网站目前已完成 <strong>6 个项目案例</strong>、荣誉、简历与联系方式的完整展示，并持续迭代了<strong>暗色模式、滚动动效、目录导航、附件预览下载</strong>等体验细节。整体纯静态、零依赖，可直接部署到任意静态托管平台。</p>
+          <figure class="case-figure reveal">
+            <img loading="lazy" src="screenshots/placeholder.svg" alt="截图待补充：暗色模式下的首页效果">
+            <figcaption>图 2 · 截图待补充：请截「暗色模式」下的首页效果</figcaption>
+          </figure>
+          <p class="reveal">在性能上，我刻意控制了资源体积与加载策略：图片统一懒加载、封面压缩为 WebP、无外部依赖，保证首屏轻快。在无障碍上补齐了键盘焦点、<code>aria</code> 标签与「减弱动效」适配——让网站不仅好看，也用得舒服。</p>
+          <figure class="case-figure reveal">
+            <img loading="lazy" src="screenshots/placeholder.svg" alt="截图待补充：移动端响应式布局">
+            <figcaption>图 3 · 截图待补充：请截「移动端」下的响应式布局</figcaption>
+          </figure>
+          <p class="reveal">如果重做一次，我会在项目初期就为「多项目详情页」设计一套更统一的模板化生成方式——目前每个详情页仍是手写 HTML，项目多了以后，新增页面的重复劳动会上升。其次是考虑引入轻量的构建流程（如自动压缩、图片转 WebP 的脚本化），把「部署前的手工优化」变成一键完成。</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="future">
+        <div class="reveal-group">
+          <h2 class="reveal" data-toc="不足与展望"><span class="num">06</span>不足与展望</h2>
+          <p class="reveal">坦率地说，它目前仍是「静态展示」为主：没有评论、没有访客数据、也没有后台，内容更新依赖我手动改文件再部署。对于「展示」而言这已足够，但离一个能自我生长的「数字花园」还有距离。</p>
+          <p class="reveal">下一步我想做三件事——一是<strong>补齐文章 / 笔记板块</strong>，把学习与思考也沉淀进来，而不只是作品清单；二是<strong>接上轻量访客统计与暗色偏好记忆</strong>，让内容策略有据可依、体验更贴心；三是<strong>沉淀一套可复用的模板</strong>，让「新增一个项目案例」变成半自动化的流程，从而把更多精力放在内容本身。</p>
+          <p class="reveal">在更远的定位上，我希望这个网站成为我长期经营的<strong>个人数字名片</strong>：作品是骨架，但审美、表达与持续的更新，才是它真正区别于「简历截图」的地方。</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="files">
+        <div class="reveal-group">
+          <h2 class="reveal" data-toc="附件资料"><span class="num">07</span>附件资料</h2>
+          <p class="reveal">项目补充材料，可在线预览或直接下载。</p>
+
+          <div class="files">
+            <div class="file-item reveal">
+              <div class="file-head">
+                <span class="file-icon">MD</span>
+                <div class="file-info">
+                  <span class="file-name">README · 站点说明文档</span>
+                  <span class="file-desc">文件结构、加载顺序与部署说明</span>
+                </div>
+                <div class="file-actions">
+                  <a class="file-btn file-btn--dl" href="../../README.md" download>下载</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </div>
+
+  <nav class="case-nav reveal">
+    <a class="case-prev" href="../edge-ai/index.html">
+      <span class="dir">上一篇</span>
+      <span class="title">端侧 AI 校园创新探索</span>
+    </a>
+    <a class="case-back" href="../../index.html#projects">← 返回项目列表</a>
+    <span aria-hidden="true"></span>
+  </nav>
+</main>
+
+<footer>© 2026 杜易达 · 计算机专业 | 探索 · 创新 · 未来</footer>
+
+<script src="../../js/tips.js"></script>
+<script src="../../js/reveal.js"></script>
+<script src="../../js/toc.js"></script>
+<script src="../../js/files.js"></script>
+</body>
+</html>

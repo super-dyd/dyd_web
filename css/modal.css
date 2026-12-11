@@ -280,6 +280,11 @@
   font-weight:800
 }
 
+.preview-dev h4 {
+  font-size:11px;
+  color:#146b58
+}
+
 .preview-dev ul {
   margin:0;
   padding:0;
@@ -291,10 +296,11 @@
 
 .preview-dev li {
   position:relative;
-  padding-left:16px;
-  font-size:13px;
-  line-height:1.7;
-  color:#55786f
+  padding-left:17px;
+  font-size:14.5px;
+  line-height:1.75;
+  color:#3f6158;
+  font-weight:500
 }
 
 .preview-dev li:before {

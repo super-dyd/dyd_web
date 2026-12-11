@@ -9,193 +9,160 @@
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="../../css/main.css">
 <link rel="stylesheet" href="../../css/detail.css">
+<link rel="stylesheet" href="../../css/issue.css">
+<link rel="stylesheet" href="../../css/files.css">
 <link rel="stylesheet" href="../../css/reveal.css">
 </head>
 <body class="detail-page">
 <header><div class="container nav">
-  <a class="brand" href="../../index.html"><span class="brand-mark">↗</span>杜易达 <small>PORTFOLIO</small></a>
+  <a class="brand" href="../../index.html"><span class="brand-mark"><img src="../../images/logo.png" alt="杜易达" onerror="this.remove()"><span class="brand-fallback">↗</span></span>杜易达 <small>PORTFOLIO</small></a>
   <a class="detail-back" href="../../index.html#projects">← 返回作品集</a>
 </div></header>
 
 <main class="container">
-  <!-- 1. Hero -->
   <section class="case-hero">
     <div class="reveal-group">
       <div class="eyebrow reveal">PROJECT CASE STUDY · 2026</div>
-      <h1 class="reveal">青桥 · 基于鲲鹏生态的<br>轻教学平台</h1>
+      <h1 class="reveal">青桥 · 基于鲲鹏生态的轻教学平台</h1>
       <p class="case-slogan reveal">双向知识匹配，让轻量学习发生。把「我想学」与「我能教」，用一次可预约的时段连接起来。</p>
-      <div class="case-meta reveal">
-        <span>产品 · 全栈开发</span>
-        <span>开发周期约 4 个月</span>
-        <span>个人项目 · 挑战杯</span>
-        <!-- TODO: 替换为真实链接 -->
-        <a class="secondary-btn" href="#" title="链接待补充">在线体验</a>
-        <a class="secondary-btn" href="#" title="链接待补充">查看源码</a>
-      </div>
+      <!-- TODO: 替换为真实链接 -->
+      <p class="case-meta--plain reveal">产品 · 全栈开发　·　开发周期约 3 周　·　个人项目 · 挑战杯<a href="demo/index.html">在线体验 ↗</a><a href="#" data-tip="源码暂未提供">查看源码 ↗</a></p>
+      <div class="rating detail-rating reveal" aria-label="挑战指数 3.0 / 5"><span class="rating-label">挑战指数</span><span class="rating-stars" style="--rating:60%" aria-hidden="true"><span class="rating-base"><i></i><i></i><i></i><i></i><i></i></span><span class="rating-fill"><i></i><i></i><i></i><i></i><i></i></span></span><span class="rating-value">3.0</span></div>
     </div>
-    <figure class="case-cover reveal" data-reveal="blur">
-      <div class="browser-bar"><i></i><i></i><i></i><b>qingqiao.app</b></div>
-      <img src="cover.webp" alt="青桥平台首页截图">
-    </figure>
   </section>
 
-  <!-- 目录 + 正文 -->
   <div class="case-layout">
     <aside class="toc-col"><nav class="toc" id="toc" aria-label="目录"></nav></aside>
 
     <article class="case">
-      <!-- 2. 背景与痛点 -->
       <section class="case-section" id="why">
-        <h2 data-toc="背景与痛点"><span class="num">01</span>背景与痛点</h2>
-        <p class="case-lead reveal">传统知识付费平台的逻辑是「把一门课卖给你」，但学生真正的需求，往往只是一个具体问题——一次答疑、一小时陪伴、一个卡住的知识点。</p>
-        <div class="pain-grid reveal-group">
-          <div class="pain-card reveal">
-            <span class="tag">痛点一 · 太重</span>
-            <h4>课程太重，需求却是碎片化的</h4>
-            <p>一门课动辄几十课时，学生只想解决「这行代码为什么报错」「这个定理怎么理解」，却要为整套课程买单。</p>
-          </div>
-          <div class="pain-card reveal">
-            <span class="tag">痛点二 · 匹配难</span>
-            <h4>供需两端靠运气相遇</h4>
-            <p>有能力、有空闲的人不知道谁需要自己；有需求的人找不到合适的分享者。两端的信息是断裂的。</p>
-          </div>
-          <div class="pain-card reveal">
-            <span class="tag">痛点三 · 颗粒度错位</span>
-            <h4>按「课程」计价，而非按「时段」</h4>
-            <p>一次答疑和一学期课程被塞进同一套计价体系，交易的最小单位被错误地定义在「课程」上。</p>
-          </div>
+        <div class="reveal-group">
+          <h2 class="reveal" data-toc="背景与痛点"><span class="num">01</span>背景与痛点</h2>
+          <p class="reveal">传统知识付费平台的逻辑是「把一门课卖给你」。但学生真正需要的，往往只是一个具体的问题——一次答疑、一小时陪伴、一个卡住的知识点。课程太重，而需求是碎片化的。</p>
+          <figure class="case-figure reveal">
+            <img loading="lazy" src="screenshots/首页1.png" alt="青桥首页：把会的分享出去，把想学的接回来">
+            <figcaption>图 1 · 首页主视觉：把会的分享出去，把想学的接回来</figcaption>
+          </figure>
+          <p class="reveal">供需两端也长期错位：有能力、有空闲的人，不知道谁需要自己；有需求的人，又找不到合适的分享者。更关键的是，交易的颗粒度被定义错了——平台按「课程」计价，但用户想买的，其实是一次次具体的「时段」。</p>
+          <p class="reveal">所以青桥重新定义了交易的最小单元——<strong>Slot（时段）</strong>。分享者把能力拆成一个个可预约的时间片段，求知者按需购买其中的一个；首页的搜索框，就是这段连接开始的地方。</p>
         </div>
-        <p class="reveal">由此我重新定义交易的最小单元：<strong>Slot（时段）</strong>——分享者把「能力」拆成一个个可预约的时间片段，求知者按需购买其中的一个。平台的职责，就是让这两个碎片化的世界高效地彼此连接。</p>
       </section>
 
-      <!-- 3. 核心机制图解 -->
       <section class="case-section" id="how">
-        <h2 data-toc="核心机制"><span class="num">02</span>核心机制：Slot 双向撮合</h2>
-        <p class="case-lead reveal">「双向撮合」不是平台单向推荐，而是让供需两端各自表达、由系统完成匹配。Slot 作为原子交易单元，贯穿从发布到结算的全流程。</p>
-
-        <h3 class="reveal">Slot：交易的原子单元</h3>
-        <div class="split reveal-group">
-          <div class="split-col reveal">
-            <h4>求知者 · 表达需求</h4>
-            <ul>
-              <li>发布想解决的问题（标签 + 描述）</li>
-              <li>选择可接受的时间与预算</li>
-              <li>等待匹配，或主动浏览分享者的 Slot</li>
-            </ul>
-          </div>
-          <div class="split-mid reveal"><span class="arrow">⇄</span><span>匹配</span></div>
-          <div class="split-col reveal">
-            <h4>分享者 · 挂出时段</h4>
-            <ul>
-              <li>把「能教的技能」拆成一个个 Slot</li>
-              <li>每个 Slot 标注主题、时长、价格</li>
-              <li>空闲时间被显式地「上架」</li>
-            </ul>
-          </div>
-        </div>
-
-        <h3 class="reveal">一次完整交易的生命周期</h3>
-        <div class="flow reveal-group">
-          <div class="flow-step reveal"><span class="step-no">STEP 1</span><h4>发布需求</h4><p>求知者描述问题并打上标签</p></div>
-          <div class="flow-step reveal"><span class="step-no">STEP 2</span><h4>智能匹配</h4><p>按标签与空闲时间推荐分享者</p></div>
-          <div class="flow-step reveal"><span class="step-no">STEP 3</span><h4>预约 Slot</h4><p>锁定一个具体时段，状态变为待履约</p></div>
-          <div class="flow-step reveal"><span class="step-no">STEP 4</span><h4>完成交付</h4><p>线上/线下完成答疑或教学</p></div>
-          <div class="flow-step reveal"><span class="step-no">STEP 5</span><h4>评价结算</h4><p>双方互评，款项按规则结算</p></div>
+        <div class="reveal-group">
+          <h2 class="reveal" data-toc="核心机制"><span class="num">02</span>核心机制</h2>
+          <p class="reveal">青桥先回答「谁在用」。同一个入口下，平台把用户分成两种角色：<strong>「我想学」</strong>与<strong>「我能教」</strong>。求知者可以浏览技能服务、发布需求；分享者可以挂出时段、看看谁在找。角色不同，看到的内容和操作路径也不同——这是双向撮合的前提。</p>
+          <figure class="case-figure reveal">
+            <img loading="lazy" src="screenshots/首页2.png" alt="我想学与我能教的双角色入口">
+            <figcaption>图 2 · 双角色入口：我想学 / 我能教</figcaption>
+          </figure>
+          <p class="reveal">确定角色后进入广场。广场支持在「求知者 / 分享者」视角间切换，并用标签、授课形式、价格与排序快速缩小范围；每张服务卡片都带着价格、讲师、评分与所在地，点「预约」即可进入交易。</p>
+          <figure class="case-figure reveal">
+            <img loading="lazy" src="screenshots/广场1.png" alt="广场页：视角切换、标签筛选与预约">
+            <figcaption>图 3 · 广场：视角切换、标签筛选与预约</figcaption>
+          </figure>
+          <p class="reveal">预约不是结束，而是进入对话。订单信息与聊天被放在同一个会话里：双方先沟通课程安排，履约中可查看订单详情，出现争议时还能申请退款或投诉举报。沟通、履约、售后在一条链路里闭环。</p>
+          <figure class="case-figure reveal">
+            <img loading="lazy" src="screenshots/对话页1.png" alt="对话页：订单信息与沟通在同一会话">
+            <figcaption>图 4 · 对话：订单信息与沟通在同一会话完成</figcaption>
+          </figure>
+          <p class="reveal">至此，一次完整交易只经历五步——<strong>发布需求、智能匹配、预约 Slot、完成交付、评价结算</strong>。每一步都围绕 Slot 的状态流转展开：<strong>可预约 → 已锁定 → 待履约 → 已完成</strong>。</p>
         </div>
       </section>
 
-      <!-- 4. 技术选型与架构 -->
       <section class="case-section" id="tech">
-        <h2 data-toc="技术选型与架构"><span class="num">03</span>技术选型与架构</h2>
-        <p class="case-lead reveal">选型的原则只有一条：用最少的复杂度，最快地验证「Slot 交易」这个核心假设。</p>
-        <div class="choice-grid reveal-group">
-          <div class="choice-card reveal">
-            <h4>Vue 3</h4>
-            <div class="pick">前端 · 为什么选它</div>
-            <p>Composition API 天然适合管理 Slot 预约这类带状态、可复用的交互逻辑；响应式系统让「时段状态」在界面上即时同步，无需手写 DOM 更新。</p>
-          </div>
-          <div class="choice-card reveal">
-            <h4>FastAPI</h4>
-            <div class="pick">后端 · 为什么选它</div>
-            <p>异步高性能，配合 Pydantic 做类型校验；自动生成 OpenAPI 文档，让前后端联调成本大幅降低，非常适合快速做 MVP。</p>
-          </div>
-          <div class="choice-card reveal">
-            <h4>openGauss</h4>
-            <div class="pick">数据 · 为什么选它</div>
-            <p>围绕鲲鹏生态做适配是项目的明确目标之一；openGauss 作为企业级开源数据库，与鲲鹏硬件协同良好，事务能力支撑 Slot 的并发预约。</p>
-          </div>
-          <div class="choice-card reveal">
-            <h4>鲲鹏生态</h4>
-            <div class="pick">底座 · 为什么选它</div>
-            <p>项目面向国产化软硬件生态，从编译到部署都在 ARM 架构上验证，探索一条可复制的国产化全栈路径。</p>
-          </div>
-        </div>
-
-        <h3 class="reveal">系统架构</h3>
-        <div class="arch reveal">
-          <div class="arch-layer">
-            <h4>表现层 · Vue 3 SPA</h4>
-            <div class="arch-items"><span class="arch-item">需求发布</span><span class="arch-item">Slot 浏览</span><span class="arch-item">预约与状态</span><span class="arch-item">评价结算</span></div>
-          </div>
-          <div class="arch-layer">
-            <h4>接口层 · FastAPI</h4>
-            <div class="arch-items"><span class="arch-item">REST API</span><span class="arch-item">认证鉴权</span><span class="arch-item">匹配服务</span><span class="arch-item">订单与结算</span></div>
-          </div>
-          <div class="arch-layer">
-            <h4>数据层 · openGauss</h4>
-            <div class="arch-items"><span class="arch-item">用户</span><span class="arch-item">Slot</span><span class="arch-item">订单</span><span class="arch-item">评价</span></div>
-          </div>
+        <div class="reveal-group">
+          <h2 class="reveal" data-toc="技术选型"><span class="num">03</span>技术选型</h2>
+          <p class="reveal">选型只有一条原则——用最少的复杂度，最快地验证「Slot 交易」这个核心假设。前端用 <strong>Vue 3</strong>：Composition API 天然适合管理预约这类带状态、可复用的交互逻辑；后端用 <strong>FastAPI</strong>：异步高性能加上自动生成的接口文档，让前后端联调成本大幅下降；数据层用 <strong>openGauss</strong>：与鲲鹏硬件协同良好，事务能力足以支撑 Slot 的并发预约。</p>
+          <p class="reveal">用户端与管理端共用一套后端接口：广场的筛选、预约的状态流转、对话里的订单与消息，以及审核后台的待办与操作日志，都收敛到同一套服务里。这样既减少了重复开发，也让「预约—履约—售后」的数据始终一致。</p>
         </div>
       </section>
 
-      <!-- 5. 技术难点与解决 -->
       <section class="case-section" id="challenge">
-        <h2 data-toc="难点攻克"><span class="num">04</span>技术难点与解决</h2>
-        <p class="case-lead reveal">下面是开发过程中真正踩过的坑，也是我认为这个项目最有技术含量的部分。</p>
+        <div class="reveal-group">
+          <h2 class="reveal" data-toc="问题与解决"><span class="num">04</span>问题与解决</h2>
+          <div class="issue-list">
+            <div class="issue reveal">
+              <div class="issue-head">
+                <h3>对话消息不实时</h3>
+                <span class="ch-level" aria-label="难度 1 / 5"><span class="ch-label">难度</span><i class="on"></i><i></i><i></i><i></i><i></i></span>
+              </div>
+              <div class="issue-body">
+                <div class="issue-part issue-problem">
+                  <span class="issue-tag">问题 &amp; 原因</span>
+                  <span class="issue-key">HTTP 轮询</span>
+                  <p>用户发出消息后，对方往往要刷新页面才能看到。原因是消息走的是普通 HTTP 请求，前端只能定时轮询或手动刷新去拉取，服务端无法主动通知；轮询间隔越长越延迟，间隔越短越浪费请求。</p>
+                </div>
+                <div class="issue-part issue-fix">
+                  <span class="issue-tag">解决</span>
+                  <span class="issue-key">WebSocket</span>
+                  <p>把会话改成 WebSocket 长连接：双方连上后，服务端收到消息立即推送，前端增量渲染到当前会话；断线自动重连，弱网恢复后补齐消息。消息从「刷新才见」变成「即发即达」。</p>
+                </div>
+              </div>
+            </div>
 
-        <div class="challenge reveal">
-          <div class="ch-label">难点 01 · 并发预约冲突</div>
-          <h4>两个用户同时抢同一个 Slot，如何保证不超卖？</h4>
-          <p>Slot 的本质是「不可分割的稀缺时段」。如果两个请求同时读到「可预约」，再同时写入，就会产生重复预约。我采用<strong>乐观锁 + 版本号</strong>：Slot 记录携带一个 <code>version</code> 字段，更新时带条件 <code>WHERE version = 当前值</code>；一旦影响行数为 0，说明被并发抢占，接口返回冲突并提示用户刷新。相比悲观锁，它避免了长时间持锁阻塞，也更贴合「轻量预约」的读多写少场景。</p>
-        </div>
-
-        <div class="challenge reveal">
-          <div class="ch-label">难点 02 · openGauss 兼容性</div>
-          <h4>从常规数据库迁到 openGauss，遇到方言与驱动问题。</h4>
-          <p>部分 SQL 语法存在方言差异（如分页写法、类型转换），且 Python 侧需要配置正确的驱动与连接池参数。我的做法是：把数据库访问收敛到统一的数据访问层，用<strong>可替换的方言适配</strong>隔离差异；对分页、自增主键等高频操作做封装，避免业务代码直接写原生 SQL。这样后续若切换数据源，改动面被限制在一处。</p>
-        </div>
-
-        <div class="challenge reveal">
-          <div class="ch-label">难点 03 · 鲲鹏 ARM 适配</div>
-          <h4>在 ARM 架构上从编译到部署的完整链路验证。</h4>
-          <p>部分依赖包只有 x86 预编译产物，需要在 ARM 环境重新编译或寻找替代。我整理出一份「依赖清单 + 构建步骤」文档，把环境差异显式化；对无法直接编译的依赖，通过源码构建并验证兼容性，最终让服务在鲲鹏环境稳定运行。</p>
+            
+          </div>
         </div>
       </section>
 
-      <!-- 6. 成果与复盘 -->
       <section class="case-section" id="result">
-        <h2 data-toc="成果与复盘"><span class="num">05</span>成果与复盘</h2>
-
-        <!-- 以下为示例数据，请替换为真实数值 -->
-        <div class="stats reveal-group">
-          <div class="stat reveal"><div class="num">18</div><div class="label">核心 REST 接口</div></div>
-          <div class="stat reveal"><div class="num">90%</div><div class="label">前端组件化率</div></div>
-          <div class="stat reveal"><div class="num">1</div><div class="label">Slot 交易模型</div></div>
-          <div class="stat reveal"><div class="num">40+</div><div class="label">内测用户</div></div>
+        <div class="reveal-group">
+          <h2 class="reveal" data-toc="成果与复盘"><span class="num">05</span>成果与复盘</h2>
+          <!-- 以下数字为示例，请替换为真实数据 -->
+          <p class="reveal">这个项目完成了从需求分析到系统实现、再到鲲鹏生态适配的完整闭环，并作为个人项目参加了「挑战杯」竞赛。核心交付包括 <strong>18 个 REST 接口</strong>、前端组件化率达到 <strong>90%</strong>，并有 <strong>40+ 内测用户</strong>参与验证。</p>
+          <p class="reveal">系统目前已部署上线，<strong>连接校园网即可直接访问真实网站</strong>——在浏览器输入地址 <strong>10.14.1.45</strong>，或扫描二维码，即可体验从发布需求到预约 Slot 的完整闭环。如果不在校园网内，也可以点击「<a href="#" title="外网地址待补充">在线体验 ↗</a>」，体验纯前端版本的网站界面。</p>
+          <figure class="case-figure reveal">
+            <img loading="lazy" src="screenshots/访问方式.jpg" alt="青桥访问方式：校园网输入 10.14.1.45 或扫码访问">
+            <figcaption>图 5 · 访问方式：校园网内输入 10.14.1.45 或扫码访问</figcaption>
+          </figure>
+          <figure class="case-figure reveal">
+            <img loading="lazy" src="screenshots/审核后台页1.png" alt="审核后台：待办、发布趋势与操作日志">
+            <figcaption>图 6 · 审核后台：待办、发布趋势与操作留痕</figcaption>
+          </figure>
+          <p class="reveal">后台把运营闭环补齐：内容、交易、用户、系统四个入口，首页汇总待审核、举报、退款与新发布四类待办，辅以近 14 天发布趋势和操作日志。它让平台不只有「前台能下单」，还具备可治理、可追溯的运营能力。</p>
+          <p class="reveal">如果重做一次，我会在项目初期就引入 <strong>Pinia</strong> 做集中式状态管理——当时为了赶进度，预约状态分散在多个组件里，后期维护成本明显上升。其次是测试：MVP 阶段为了快，测试覆盖不足，下次会从第一个接口开始同步补全自动化测试与文档，把「快」建立在「稳」之上。</p>
         </div>
-        <!-- TODO: 补充真实获奖情况 -->
-        <p class="reveal" style="margin-top:18px">该项目作为个人项目参加「挑战杯」竞赛，完成了从需求分析到系统实现、再到鲲鹏生态适配的完整闭环。获奖情况请以实际证书为准。</p>
+      </section>
 
-        <div class="reflect reveal">
-          <h4>如果重做一次，我会这样优化</h4>
-          <p>当时为了赶进度，前端的状态管理写得比较分散，多个组件直接持有预约状态，导致后期维护成本上升。如果重做，我会在项目初期就引入 <strong>Pinia</strong> 做集中式状态管理，把 Slot 预约、用户会话等状态统一收口，让数据流向更清晰。</p>
-          <p>其次是接口文档与测试：MVP 阶段为了快，测试覆盖不足，后续新增功能时回归成本高。下次会从第一个接口开始同步补全自动化测试与文档，把「快」建立在「稳」之上。</p>
+      <section class="case-section" id="future">
+        <div class="reveal-group">
+          <h2 class="reveal" data-toc="不足与展望"><span class="num">06</span>不足与展望</h2>
+          <p class="reveal">坦率地说，青桥目前仍是一个 MVP：匹配主要依赖标签与空闲时间，<strong>还谈不上「智能」</strong>；支付与结算走的是模拟流程，尚未接入真实交易；内测规模也还小，不足以验证真实供需两端的行为模式。</p>
+          <p class="reveal">下一步我想做三件事——一是引入<strong>基于历史行为的推荐</strong>，让匹配从「关键词撞上」走向「真的合适」；二是把 Slot 这个交易模型抽离出来，<strong>推广到更多按需服务场景</strong>，它不局限于教学，凡是以「时段」为单位的服务撮合都适用；三是补齐真实支付、评价与信用体系，让整个交易闭环真正跑起来。</p>
+          <p class="reveal">在更远的定位上，我更想把青桥从「卖课」逐步转向<strong>「咨询优先」</strong>：以教学咨询、答疑聊天作为主要场景，线下教学则作为后续的增值扩展。这样能<strong>摆脱地域限制</strong>，用户不必同城，约一个线上 Slot 就能完成交流；交流与社交的门槛被同时压低，用户更容易「先聊起来」，从而在早期更快地积累起真实用户。</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="files">
+        <div class="reveal-group">
+          <h2 class="reveal" data-toc="附件资料"><span class="num">07</span>附件资料</h2>
+          <p class="reveal">项目补充材料，可在线预览或直接下载。</p>
+
+          <div class="files">
+            <!-- 挑战杯作品文档：PDF 在 projects/qingqiao/files/ 下，改文件名时同步改 href / data-view -->
+            <div class="file-item reveal">
+              <div class="file-head">
+                <span class="file-icon">PDF</span>
+                <div class="file-info">
+                  <span class="file-name">基于鲲鹏生态的轻教学平台——青桥.pdf</span>
+                  <span class="file-desc">挑战杯项目文档 · 需求、机制、实现与运营完整说明</span>
+                </div>
+                <div class="file-actions">
+                  <button type="button" class="file-btn file-btn--view" data-view="files/青桥-基于鲲鹏生态的轻教学平台.pdf">预览</button>
+                  <a class="file-btn file-btn--dl" href="files/青桥-基于鲲鹏生态的轻教学平台.pdf" download>下载</a>
+                </div>
+              </div>
+              <div class="file-viewer" hidden>
+                <iframe title="基于鲲鹏生态的轻教学平台——青桥.pdf 预览"></iframe>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </article>
   </div>
 
-  <!-- 7. 底部导航 -->
   <nav class="case-nav reveal">
     <span aria-hidden="true"></span>
     <a class="case-back" href="../../index.html#projects">← 返回项目列表</a>
@@ -208,7 +175,9 @@
 
 <footer>© 2026 杜易达 · 计算机专业 | 探索 · 创新 · 未来</footer>
 
+<script src="../../js/tips.js"></script>
 <script src="../../js/reveal.js"></script>
 <script src="../../js/toc.js"></script>
+<script src="../../js/files.js"></script>
 </body>
 </html>

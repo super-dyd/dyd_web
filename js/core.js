@@ -71,3 +71,11 @@ function esc(s) {
   }[c]));
 }
 
+// 挑战指数星级：底层灰星 + 顶层金星，用宽度百分比实现半星（0.5 星 = 10%）
+function ratingStars(value, label = "挑战指数", className = "") {
+  const safe = Math.max(0, Math.min(5, Number(value) || 0));
+  const pct = (safe / 5) * 100;
+  const stars = "<i></i><i></i><i></i><i></i><i></i>";
+  return `<span class="rating ${className}" aria-label="${esc(label)} ${safe.toFixed(1)} / 5"><span class="rating-label">${esc(label)}</span><span class="rating-stars" style="--rating:${pct}%" aria-hidden="true"><span class="rating-base">${stars}</span><span class="rating-fill">${stars}</span></span><span class="rating-value">${safe.toFixed(1)}</span></span>`;
+}
+

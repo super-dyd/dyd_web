@@ -4,7 +4,7 @@
 
 // 单张项目卡片（列表用）
 function projectCard(p) {
-  return `<article class="project-card" data-project="${esc(p.id)}" tabindex="0" role="button" aria-label="查看项目：${esc(p.title)}"><img class="project-image" src="${esc(artForProject(p))}" alt="${esc(p.title)}" loading="lazy"><div class="project-content"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="tags">${p.tags.map((t, i) => `<span class="tag ${i === 1 ? "blue" : ""}">${esc(t)}</span>`).join("")}</div><div class="project-bottom"><span>${esc(p.meta)} · ${esc(p.year)}</span><span class="project-link">查看项目 →</span></div></div></article>`;
+  return `<article class="project-card" data-project="${esc(p.id)}" tabindex="0" role="button" aria-label="查看项目：${esc(p.title)}"><img class="project-image" src="${esc(artForProject(p))}" alt="${esc(p.title)}" loading="lazy"><div class="project-content"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="tags">${p.tags.map((t, i) => `<span class="tag ${i === 1 ? "blue" : ""}">${esc(t)}</span>`).join("")}</div>${ratingStars(p.challenge)}<div class="project-bottom"><span>${esc(p.meta)} · ${esc(p.year)}</span><span class="project-link">查看项目 →</span></div></div></article>`;
 }
 
 // 项目预览浮层：只做结论展示，不滚动；完整内容在项目独立详情页
@@ -13,7 +13,7 @@ function openProjectModal(p) {
   const links = (PROJECT_LINKS[p.id] || []).map((l) =>
     l.url
       ? `<a class="secondary-btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
-      : `<a class="secondary-btn" href="#" data-link-empty>${esc(l.label)}</a>`
+      : `<a class="secondary-btn" href="#" data-link-empty data-label="${esc(l.label)}">${esc(l.label)}</a>`
   ).join("");
 
   // 主按钮：跳转到独立详情页
@@ -22,8 +22,9 @@ function openProjectModal(p) {
   // 基础信息：分类 / 年份 / 项目类型（放在左图下方）
   const meta = [p.category, p.year, p.meta].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("");
 
-  // 技术与能力：技术栈 + 能力标签
-  const skills = [...p.tags, ...(p.skills || [])].map((t) => `<span class="tag">${esc(t)}</span>`).join("");
+  // 技术与能力：优先用 previewTags（浮层专用），否则合并 tags + skills
+  const skillList = (p.previewTags && p.previewTags.length) ? p.previewTags : [...p.tags, ...(p.skills || [])];
+  const skills = skillList.map((t) => `<span class="tag">${esc(t)}</span>`).join("");
 
   // 我的开发工作：体现开发思路与落地能力
   const dev = (p.dev && p.dev.length)
@@ -39,6 +40,7 @@ function openProjectModal(p) {
     <div class="preview-right">
       <h3 class="preview-title">${esc(p.title)}</h3>
       <p class="preview-hook">${esc(p.hook || p.summary)}</p>
+      ${ratingStars(p.challenge, "挑战指数", "preview-rating")}
       ${dev}
       <div class="preview-skills"><h4>技术与能力</h4><div class="tags">${skills}</div></div>
     </div>
@@ -46,8 +48,22 @@ function openProjectModal(p) {
 }
 
 // 单行荣誉（首页与荣誉页共用）
+// 按类型返回线性图标（无外部依赖）
+function honorIcon(type) {
+  const icons = {
+    "体育表演": '<circle cx="12" cy="14" r="5"/><path d="M8 9 6 3m10 6 2-6M9 3h6"/>',
+    "证书": '<rect x="5" y="3" width="14" height="16" rx="2"/><path d="M8 8h8M8 12h5"/><circle cx="15" cy="16" r="2"/>',
+    "学科竞赛": '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5A2.5 2.5 0 0 1 20 21.5V5.5Z"/>',
+    "专业竞赛": '<path d="M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3"/><path d="M10 14h4m-2 0v3m-3 3h6"/>',
+    "荣誉": '<path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.2l5.9-.9L12 3Z"/>'
+  };
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[type] || icons["荣誉"]}</svg>`;
+}
+
 function honorRow(h) {
-  return `<div class="honor-row"><div class="trophy">♛</div><div><h3>${esc(h.title)}</h3><p>${esc(h.role)}</p></div><time class="honor-date">${esc(h.date)}</time><button class="detail" data-honor="${esc(h.id)}">详情 →</button></div>`;
+  const badge = /第一名|最速/.test(h.result) ? "gold" : /第三名/.test(h.result) ? "silver" : /优秀|三等/.test(h.result) ? "bronze" : /认证|培训|通过/.test(h.result) ? "cert" : "muted";
+  const national = h.level === "国家级" && !/未获奖/.test(h.result) ? " is-national" : "";
+  return `<div class="honor-row${national}"><span class="honor-icon">${honorIcon(h.type)}</span><div class="honor-main"><h3>${esc(h.title)}<span class="honor-badge ${badge}">${esc(h.result)}</span></h3><p>${esc(h.level)} · ${esc(h.roleType)} · ${esc(h.type)}</p></div><time class="honor-date">${esc(h.date)}</time><button class="detail" data-honor="${esc(h.id)}">详情 →</button></div>`;
 }
 
 // 简历预览图：有 image 用图片，否则用占位图
