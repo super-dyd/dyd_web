@@ -186,6 +186,7 @@ const PORTFOLIO_DATA = {
       "description": "系统学习 AI 基础、机器学习与华为 AI 解决方案，通过 HCIA-AI 认证。",
       "growth": "AI 基础知识体系、模型与算法概念、认证式学习与时间规划。",
       "reflection": "偏理论，缺少完整项目落地；后续需要用实际项目把知识串起来。",
+      "proof": "files/certificates/hcia-ai.pdf",
       "image": ""
     },
     {
@@ -201,21 +202,7 @@ const PORTFOLIO_DATA = {
       "description": "参加全国大学生英语竞赛 C 类，获得国家级三等奖。",
       "growth": "英语阅读、听力与应试策略。",
       "reflection": "准备时间有限，词汇与写作仍是短板；需要长期积累而非临考突击。",
-      "image": ""
-    },
-    {
-      "id": "h06",
-      "title": "华为高级工程师培训证书",
-      "date": "2026.08",
-      "year": "2026",
-      "result": "培训通过",
-      "level": "企业级",
-      "roleType": "个人",
-      "type": "证书",
-      "role": "个人 · 证书",
-      "description": "参加华为高级工程师培训并通过考核，获得培训证书。",
-      "growth": "工程实践方法、企业级开发规范与团队协作流程。",
-      "reflection": "培训偏课堂，真实工程复杂度更高；需要更多项目实战来消化。",
+      "proof": "files/certificates/全国大学生英语竞赛C类三等奖.png",
       "image": ""
     },
     {
@@ -261,6 +248,7 @@ const PORTFOLIO_DATA = {
       "description": "学习鲲鹏计算架构与生态适配，通过 HCIA-Kunpeng 认证。",
       "growth": "ARM 架构、鲲鹏生态、服务器部署与迁移适配。",
       "reflection": "认证覆盖广但不深，实际项目中的性能调优经验仍不足。",
+      "proof": "files/certificates/hcia-kunpeng.pdf",
       "image": ""
     },
     {
@@ -276,6 +264,7 @@ const PORTFOLIO_DATA = {
       "description": "学习 openEuler 操作系统与运维，通过 HCIA-openEuler 认证。",
       "growth": "Linux 系统管理、服务部署与故障排查。",
       "reflection": "偏运维基础，缺乏大规模集群与自动化运维实践。",
+      "proof": "files/certificates/hcia-openeuler.pdf",
       "image": ""
     },
     {
@@ -311,7 +300,7 @@ const PORTFOLIO_DATA = {
     {
       "id": "h13",
       "title": "大学英语四级考试（CET-4）",
-      "date": "2026.04",
+      "date": "2026.06",
       "year": "2026",
       "result": "通过",
       "level": "国家级",
@@ -321,6 +310,53 @@ const PORTFOLIO_DATA = {
       "description": "参加全国大学英语四级考试（CET-4），成绩达到合格线并取得证书。",
       "growth": "英语听力、阅读、写作与翻译的综合训练，以及长期备考的节奏管理。",
       "reflection": "分数并不高，词汇量与写作仍是短板；后续需要靠持续阅读与听力输入，而不是临考突击。",
+      "image": ""
+    },
+    {
+      "id": "h14",
+      "title": "人工智能学院「AI智挑杯」· 优胜奖",
+      "date": "2026.11",
+      "year": "2026",
+      "result": "优胜奖",
+      "level": "院赛",
+      "roleType": "个人",
+      "type": "挑战杯",
+      "role": "个人 · 挑战杯",
+      "description": "参加人工智能学院「AI智挑杯」，获得优胜奖。",
+      "growth": "AI 应用方案设计、项目表达与答辩、跨学科协作。",
+      "reflection": "院级优胜奖，方案完整度可以但创新点不够突出；需要把 AI 能力落到更具体的场景。",
+      "image": ""
+    },
+    {
+      "id": "h15",
+      "title": "深圳技术大学启航奖学金一等奖",
+      "date": "2025.09",
+      "year": "2025",
+      "result": "一等奖",
+      "level": "校级",
+      "roleType": "个人",
+      "type": "荣誉",
+      "role": "个人 · 荣誉",
+      "description": "荣获深圳技术大学启航奖学金一等奖，奖励金额壹万元。",
+      "growth": "入学阶段的学业表现与综合能力得到认可，也提醒自己保持长期投入。",
+      "reflection": "奖学金是起点而非终点；后续需要把精力更多放到项目实践与专业能力上。",
+      "proof": "files/certificates/启航奖学金.jpg",
+      "image": ""
+    },
+    {
+      "id": "h16",
+      "title": "华为鲲鹏高级工程师培训证书",
+      "date": "2026.08",
+      "year": "2026",
+      "result": "培训通过",
+      "level": "企业级",
+      "roleType": "个人",
+      "type": "证书",
+      "role": "个人 · 证书",
+      "description": "参加华为鲲鹏高级工程师培训（2026-08-20 至 08-22），完成 openEuler、openGauss 迁移与 x86 迁移鲲鹏等课程并通过考核。",
+      "growth": "鲲鹏平台迁移、openEuler 与 openGauss 实践、系统调优。",
+      "reflection": "培训以课程实践为主，真实生产环境的性能调优经验仍需积累。",
+      "proof": "files/certificates/鲲鹏高级工程师培训证书.jpg",
       "image": ""
     }
   ],
@@ -346,9 +382,27 @@ const PORTFOLIO_DATA = {
     },
   ],
 
+  // 成绩证书：简历页顶部入口，点击弹出完整大图
+  certificates: [
+    {
+      id: "gaokao-hebei",
+      label: "查看河北高考成绩",
+      sub: "2025 · 河北省普通高校招生考试",
+      image: "images/certificates/gaokao-hebei.webp",
+      alt: "2025年河北省高考成绩查询：总分641",
+    },
+    {
+      id: "zhongkao-beijing",
+      label: "查看北京中考成绩",
+      sub: "2022 · 北京市初中学业水平考试",
+      image: "images/certificates/zhongkao-beijing.webp",
+      alt: "2022年北京市中考成绩查询：录取总分651",
+    },
+  ],
+
   contact: [
-    { label: "Email", value: "your.email@example.com", href: "" },
-    { label: "GitHub", value: "github.com/yourname", href: "" },
+    { label: "Email", value: "1779065350@qq.com", href: "mailto:1779065350@qq.com" },
+    { label: "GitHub", value: "github.com/super-dyd", href: "https://github.com/super-dyd" },
     { label: "个人主页", value: "待补充", href: "" },
   ],
 };

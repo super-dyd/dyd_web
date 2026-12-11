@@ -127,6 +127,16 @@ document.addEventListener("click", e => {
     return;
   }
 
+  // 成绩证书：点击查看完整大图
+  const cert = e.target.closest("[data-cert]");
+  if (cert) {
+    const c = (PORTFOLIO_DATA.certificates || []).find(x => x.id === cert.dataset.cert);
+    if (c) {
+      openModal("", `<div class="cert-view"><img src="${esc(c.image)}" alt="${esc(c.alt)}"></div>`, "modal-cert");
+    }
+    return;
+  }
+
   // 简历版本切换
   const resume = e.target.closest("[data-resume]");
   if (resume) {
@@ -202,6 +212,7 @@ renderFilters();
 renderProjects({ animate: false });
 renderHonors();
 setResume(selectedResume);
+renderCertificates();
 renderContact();
 
 // 支持 index.html#projects 这类链接直接定位到对应视图（详情页“返回作品集”会用到）

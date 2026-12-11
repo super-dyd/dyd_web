@@ -61,9 +61,11 @@ function honorIcon(type) {
 }
 
 function honorRow(h) {
-  const badge = /第一名|最速/.test(h.result) ? "gold" : /第三名/.test(h.result) ? "silver" : /优秀|三等/.test(h.result) ? "bronze" : /认证|培训|通过/.test(h.result) ? "cert" : "muted";
+  const badge = /第一名|最速|一等奖/.test(h.result) ? "gold" : /第三名/.test(h.result) ? "silver" : /优秀|三等|优胜/.test(h.result) ? "bronze" : /认证|培训|通过/.test(h.result) ? "cert" : "muted";
   const national = h.level === "国家级" && !/未获奖/.test(h.result) ? " is-national" : "";
-  return `<div class="honor-row${national}"><span class="honor-icon">${honorIcon(h.type)}</span><div class="honor-main"><h3>${esc(h.title)}<span class="honor-badge ${badge}">${esc(h.result)}</span></h3><p>${esc(h.level)} · ${esc(h.roleType)} · ${esc(h.type)}</p></div><time class="honor-date">${esc(h.date)}</time><button class="detail" data-honor="${esc(h.id)}">详情 →</button></div>`;
+  const proofHref = h.proof ? 'href="' + esc(h.proof) + '" target="_blank" rel="noopener"' : 'href="#" data-link-empty data-label="证明"';
+  const proof = h.proof !== undefined ? '<a class="honor-proof" ' + proofHref + '>证明 ↗</a>' : "";
+  return `<div class="honor-row${national}"><span class="honor-icon">${honorIcon(h.type)}</span><div class="honor-main"><h3>${esc(h.title)}<span class="honor-badge ${badge}">${esc(h.result)}</span></h3><p>${esc(h.level)} · ${esc(h.roleType)} · ${esc(h.type)}</p></div><time class="honor-date">${esc(h.date)}</time><div class="honor-actions">${proof}<button class="detail" data-honor="${esc(h.id)}">详情 →</button></div></div>`;
 }
 
 // 简历预览图：有 image 用图片，否则用占位图
@@ -198,6 +200,15 @@ function setResume(id) {
   // 版本卡片
   document.getElementById("resumeTimeline").innerHTML =
     PORTFOLIO_DATA.resumes.map(x => `<button class="cv-version ${x.id === id ? "active" : ""}" data-resume="${esc(x.id)}"><span class="cv-v-top"><strong>${esc(x.label)}</strong>${x.latest ? '<span class="latest">最新</span>' : ""}</span><span class="cv-v-intro">${esc(x.intro)}</span></button>`).join("");
+}
+
+// 简历页顶部：成绩证书入口（点击弹出完整大图）
+function renderCertificates() {
+  const wrap = document.getElementById("certStrip");
+  if (!wrap) return;
+  const list = PORTFOLIO_DATA.certificates || [];
+  if (!list.length) { wrap.hidden = true; return; }
+  wrap.innerHTML = list.map(c => `<button type="button" class="cert-card" data-cert="${esc(c.id)}" aria-label="查看大图：${esc(c.label)}"><span class="cert-icon">▤</span><span class="cert-text"><strong>${esc(c.label)}</strong><small>${esc(c.sub)}</small></span><span class="cert-arrow">↗</span></button>`).join("");
 }
 
 // 关于页：联系方式列表

@@ -40,7 +40,7 @@
 .honor-row {
   position: relative;
   display: grid;
-  grid-template-columns: 34px 1fr auto 72px;
+  grid-template-columns: 34px 1fr auto 132px;
   align-items: center;
   gap: 14px;
   padding: 13px 6px;
@@ -243,6 +243,7 @@ body.dark .hd-block p { color: #a2c2b8 }
 
 /* 手机：两行网格，日期与详情放第二行 */
 @media (max-width: 700px) {
+  .honor-actions { grid-area: action; justify-self: end }
   .honor-row {
     grid-template-columns: 30px 1fr !important;
     grid-template-areas: "icon main" "date action" !important;
@@ -265,3 +266,24 @@ body.dark .hd-block p { color: #a2c2b8 }
 body.dark .honor-page-list::before{background:linear-gradient(0deg,rgba(145,220,195,.03),rgba(145,220,195,.22))}
 body.dark .honor-page-list::after{border-color:rgba(145,220,195,.26)}
 @media(max-width:700px){.honor-page-list{padding-right:24px !important}.honor-page-list::before{right:8px}.honor-page-list::after{right:3px}}
+
+.honor-actions {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  justify-self:end
+}
+.honor-proof {
+  font-size:11px;
+  font-weight:600;
+  color:#9a7b3f;
+  white-space:nowrap;
+  transition:color .2s ease
+}
+.honor-proof:hover {
+  color:#7a5f2c;
+  text-decoration:underline;
+  text-underline-offset:3px
+}
+body.dark .honor-proof { color:#c9a96a }
+body.dark .honor-proof:hover { color:#e0bf74 }

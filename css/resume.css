@@ -9,6 +9,56 @@
   margin: 0 auto;
 }
 
+/* ---- 顶部：成绩证书入口 ---- */
+.cert-strip {
+  max-width: 1080px;
+  margin: 0 auto 22px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.cert-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 16px 18px;
+  border: 1px solid rgba(30, 120, 100, .12);
+  border-radius: 14px;
+  background: linear-gradient(120deg, #f4fbf8, #eaf6f0);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform .22s, box-shadow .22s, border-color .22s;
+}
+
+.cert-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--green, #12866c);
+  box-shadow: 0 14px 28px -18px rgba(22, 105, 84, .45);
+}
+
+.cert-icon {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: #fff;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #2bc39a, #0a8f70);
+  box-shadow: 0 6px 14px -6px rgba(10, 143, 112, .6);
+}
+
+.cert-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cert-text strong { font-size: 14.5px; }
+.cert-text small { font-size: 11.5px; color: #6d9186; }
+.cert-arrow { margin-left: auto; font-size: 18px; color: var(--green, #12866c); }
+
+body.dark .cert-card { background: #142f2b; border-color: rgba(145,220,195,.14); }
+body.dark .cert-text small { color: #8fb8ac; }
+
 /* ---- 主体：完整简历查看器 ---- */
 .cv-viewer {
   position: relative;
@@ -151,6 +201,8 @@ body.dark .cv-version .cv-v-intro { color: #8fb8ac; }
 
 /* 响应式 */
 @media (max-width: 700px) {
+  .cert-strip { grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+  .cert-card { padding: 13px 15px; }
   .cv-viewer { min-height: 480px; border-radius: 14px; }
   .cv-viewer .cv-pdf { height: 700px; }
   .cv-toolbar { margin: 12px 10px 0; padding: 10px 12px; flex-wrap: wrap; }
