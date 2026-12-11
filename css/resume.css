@@ -1,0 +1,165 @@
+/* ==========================================================
+   resume.css — 简历页：让完整简历成为主角
+   主体查看器 + 悬浮工具条 + 版本历史
+   复用 main.css 的 var(--*) 变量与 .download / .eyebrow
+   ========================================================== */
+
+.cv-stage {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* ---- 主体：完整简历查看器 ---- */
+.cv-viewer {
+  position: relative;
+  width: 100%;
+  min-height: 620px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(30, 120, 100, .1);
+  box-shadow: 0 26px 60px -30px rgba(22, 105, 84, .28), 0 6px 18px -10px rgba(22, 105, 84, .12);
+}
+
+/* 无 PDF 时的 A4 完整占位图：contain 显示整份，不裁切 */
+.cv-viewer .cv-a4 {
+  display: block;
+  width: 100%;
+  max-height: 1180px;
+  height: auto;
+  object-fit: contain;
+  background: #eef7f3;
+}
+
+/* 有 PDF 时整份内嵌，可滚动翻阅完整内容 */
+.cv-viewer .cv-pdf {
+  display: block;
+  width: 100%;
+  height: 980px;
+  border: 0;
+  background: #f4f7f6;
+}
+
+.cv-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #6d9186;
+  background: #eef7f3;
+}
+
+/* ---- 工具条（紧跟简历下方，不遮挡完整内容）---- */
+.cv-toolbar {
+  position: relative;
+  margin: 16px 20px 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(30, 120, 100, .12);
+  box-shadow: 0 14px 34px -18px rgba(22, 105, 84, .3);
+}
+
+.cv-state {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  padding-left: 6px;
+}
+
+.cv-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cv-ghost-btn {
+  border: 1px solid var(--green2, #9fdcc9);
+  color: var(--green, #12866c);
+  background: transparent;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .2s;
+}
+
+.cv-ghost-btn:hover { background: #e8f7f1; transform: translateY(-1px); }
+.cv-ghost-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+/* ---- 版本历史 ---- */
+.cv-versions-wrap {
+  margin: 26px 2px 0;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--surface, #fff);
+  border: 1px solid rgba(30, 120, 100, .08);
+}
+
+.cv-versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.cv-version {
+  flex: 1 1 200px;
+  text-align: left;
+  border: 1px solid rgba(30, 120, 100, .12);
+  border-radius: 12px;
+  background: #fbfefd;
+  padding: 14px 16px;
+  cursor: pointer;
+  color: var(--ink);
+  transition: transform .22s, box-shadow .22s, border-color .22s, background .22s;
+}
+
+.cv-version:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -16px rgba(22, 105, 84, .4); }
+
+.cv-version.active {
+  border-color: var(--green, #12866c);
+  background: linear-gradient(180deg, #f2fbf7, #e9f6ef);
+  box-shadow: 0 10px 26px -18px rgba(22, 105, 84, .5);
+}
+
+.cv-version .cv-v-top { display: flex; align-items: center; gap: 8px; }
+.cv-version strong { font-size: 14px; }
+.cv-version .cv-v-intro { display: block; font-size: 11.5px; color: #829b92; line-height: 1.7; margin-top: 7px; }
+
+/* 暗色模式 */
+body.dark .cv-viewer { background: #0f2622; border-color: rgba(145, 220, 195, .14); }
+body.dark .cv-viewer .cv-a4,
+body.dark .cv-viewer .cv-pdf { background: #eef7f3; }
+body.dark .cv-loading { background: #0f2622; color: #9bd0bd; }
+body.dark .cv-toolbar { background: rgba(18, 46, 42, .92); border-color: rgba(145, 220, 195, .14); }
+body.dark .cv-ghost-btn { color: #9bd0bd; border-color: #2f6b5b; }
+body.dark .cv-ghost-btn:hover { background: #173a33; }
+body.dark .cv-versions-wrap { background: #122e2a; border-color: rgba(145, 220, 195, .12); }
+body.dark .cv-version { background: #142f2b; border-color: rgba(145, 220, 195, .14); color: #d8ece5; }
+body.dark .cv-version.active { background: #173a33; border-color: #3f9a80; }
+body.dark .cv-version .cv-v-intro { color: #8fb8ac; }
+
+/* 响应式 */
+@media (max-width: 700px) {
+  .cv-viewer { min-height: 480px; border-radius: 14px; }
+  .cv-viewer .cv-pdf { height: 700px; }
+  .cv-toolbar { margin: 12px 10px 0; padding: 10px 12px; flex-wrap: wrap; }
+  .cv-state { width: 100%; padding-left: 2px; }
+  .cv-actions { width: 100%; justify-content: flex-end; }
+  .cv-versions-wrap { padding: 16px; }
+  .cv-version { flex-basis: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-version, .cv-ghost-btn { transition: none !important; }
+}

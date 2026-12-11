@@ -5,10 +5,35 @@
 
 /* 荣誉页容器：弱化成一张干净的白纸 */
 .honor-page-list {
+  position: relative;
   background: transparent;
   border: 0;
   box-shadow: none;
-  padding: 4px 0
+  padding: 4px 42px 4px 0
+}
+
+/* 右侧时间轴：从下往上 = 时间由早到晚 */
+.honor-page-list::before {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 16px;
+  bottom: 16px;
+  width: 1px;
+  background: linear-gradient(0deg, rgba(30, 120, 100, .02), rgba(30, 120, 100, .26));
+  border-radius: 1px
+}
+
+.honor-page-list::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  width: 10px;
+  height: 10px;
+  border-top: 1px solid rgba(30, 120, 100, .3);
+  border-left: 1px solid rgba(30, 120, 100, .3);
+  transform: rotate(45deg)
 }
 
 /* 列表行 */
@@ -236,3 +261,7 @@ body.dark .hd-block p { color: #a2c2b8 }
   .honor-row, .hd-block { animation: none !important }
   .honor-row, .honor-row .detail { transition: none !important }
 }
+
+body.dark .honor-page-list::before{background:linear-gradient(0deg,rgba(145,220,195,.03),rgba(145,220,195,.22))}
+body.dark .honor-page-list::after{border-color:rgba(145,220,195,.26)}
+@media(max-width:700px){.honor-page-list{padding-right:24px !important}.honor-page-list::before{right:8px}.honor-page-list::after{right:3px}}

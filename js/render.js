@@ -4,7 +4,7 @@
 
 // 单张项目卡片（列表用）
 function projectCard(p) {
-  return `<article class="project-card" data-project="${esc(p.id)}" tabindex="0" role="button" aria-label="查看项目：${esc(p.title)}"><img class="project-image" src="${esc(artForProject(p))}" alt="${esc(p.title)}" loading="lazy"><div class="project-content"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="tags">${p.tags.map((t, i) => `<span class="tag ${i === 1 ? "blue" : ""}">${esc(t)}</span>`).join("")}</div>${ratingStars(p.challenge)}<div class="project-bottom"><span>${esc(p.meta)} · ${esc(p.year)}</span><span class="project-link">查看项目 →</span></div></div></article>`;
+  return `<article class="project-card${p.locked ? " is-locked" : ""}" data-project="${esc(p.id)}" tabindex="0" role="button" aria-label="查看项目：${esc(p.title)}"><img class="project-image" src="${esc(artForProject(p))}" alt="${esc(p.title)}" loading="lazy"><div class="project-content"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="tags">${p.tags.map((t, i) => `<span class="tag ${i === 1 ? "blue" : ""}">${esc(t)}</span>`).join("")}</div>${ratingStars(p.challenge)}<div class="project-bottom"><span>${esc(p.meta)} · ${esc(p.year)}</span><span class="project-link">查看项目 →</span></div></div></article>`;
 }
 
 // 项目预览浮层：只做结论展示，不滚动；完整内容在项目独立详情页
@@ -73,11 +73,14 @@ function resumePreview(r) {
 
 // 首页：精选项目、最近荣誉、简历预览
 function renderHome() {
+  // 首页精选固定展示前 3 个，保证一行排列（其余项目在「项目集」页完整呈现）
   document.getElementById("featuredProjects").innerHTML =
-    PORTFOLIO_DATA.projects.filter(p => p.featured).map(projectCard).join("");
+    PORTFOLIO_DATA.projects.filter(p => p.featured).slice(0, 3).map(projectCard).join("");
 
+  // 首页只放获奖项：国家级 > 企业级认证 > 校级 > 院赛，同级按时间新→旧
+  const honorRank = (h) => /未获奖/.test(h.result) ? -1 : h.level === "国家级" ? 4 : h.level === "企业级" ? 3 : h.level === "校级" ? 2 : h.level === "院赛" ? 1 : 0;
   document.getElementById("homeHonors").innerHTML =
-    [...PORTFOLIO_DATA.honors].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).map(honorRow).join("");
+    [...PORTFOLIO_DATA.honors].filter((h) => honorRank(h) > 0).sort((a, b) => honorRank(b) - honorRank(a) || b.date.localeCompare(a.date)).slice(0, 3).map(honorRow).join("");
 
   document.getElementById("homeResumeImage").src = resumePreview(PORTFOLIO_DATA.resumes[0]);
 
@@ -102,11 +105,12 @@ async function renderProjects({ animate = true } = {}) {
   const grid = document.getElementById("allProjects");
   const q = document.getElementById("projectSearch").value.trim().toLowerCase();
 
-  // 同时按分类和关键词过滤
+  // 先按分类和关键词过滤，再按挑战指数（星级）从高到低排序
+  // 现代 JS 的 sort 是稳定排序，同星级项目保持数据里的原有顺序
   const list = PORTFOLIO_DATA.projects.filter(p =>
     (activeFilter === "全部" || p.category === activeFilter) &&
     [p.title, p.summary, p.category, ...p.tags].join(" ").toLowerCase().includes(q)
-  );
+  ).sort((a, b) => (b.challenge || 0) - (a.challenge || 0));
 
   const nextHTML = list.length
     ? list.map(projectCard).join("")
@@ -124,6 +128,11 @@ async function renderProjects({ animate = true } = {}) {
     try { await fade.finished; } catch (_) {}
     if (token !== projectRenderToken) return;
   }
+
+  // 关键：清除 grid 容器上所有残留动画。
+  // 淡出动画用了 fill:"forwards"，结束后容器会永久停在 opacity:.32，
+  // 若不清除，新卡片即使入场到 opacity:1 也会被父容器的半透明蒙成灰色。
+  grid.getAnimations().forEach(a => a.cancel());
 
   grid.innerHTML = nextHTML;
 
@@ -156,25 +165,39 @@ function renderHonors() {
 // 当前选中的简历版本
 let selectedResume = PORTFOLIO_DATA.resumes[0]?.id;
 
-// 切换简历版本：更新大图、标题、说明、状态和右侧时间线
+// 切换简历版本：完整简历成为主体（PDF 整份内嵌 / 无 PDF 显示完整 A4 占位）
 function setResume(id) {
   const r = PORTFOLIO_DATA.resumes.find(x => x.id === id);
   if (!r) return;
   selectedResume = id;
 
-  const img = resumePreview(r);
-  const resumeImg = document.getElementById("resumeImage");
-  const resumeFrame = resumeImg.closest(".resume-visual");
-  resumeFrame.classList.add("is-switching");
-  resumeImg.onload = () => resumeFrame.classList.remove("is-switching");
-  resumeImg.src = img;
-  if (resumeImg.complete) resumeFrame.classList.remove("is-switching");
+  // 主体查看器：有 PDF 就整份内嵌，否则显示完整 A4 占位图
+  const viewer = document.getElementById("cvViewer");
+  if (r.pdf) {
+    viewer.innerHTML = `<iframe class="cv-pdf" src="${esc(r.pdf)}" title="${esc(r.label)} 完整简历"></iframe>`;
+  } else {
+    const cover = r.image || "images/resume-a4.svg";
+    viewer.innerHTML = `<img class="cv-a4" src="${esc(cover)}" alt="${esc(r.label)} 完整简历预览">`;
+  }
 
-  document.getElementById("resumeHeading").textContent = r.label;
-  document.getElementById("resumeIntro").textContent = r.intro;
-  document.getElementById("resumeState").textContent = r.pdf ? "PDF 路径：" + r.pdf : "PDF 文件尚未配置";
+  document.getElementById("resumeState").textContent =
+    r.pdf ? "正在展示：" + r.label + "（完整版）" : "当前：" + r.label + "（占位预览，待上传 PDF）";
+
+  // 新窗口打开按钮：有 PDF 时可用且指向真实文件
+  const openBtn = document.getElementById("resumeOpen");
+  if (openBtn) {
+    if (r.pdf) {
+      openBtn.disabled = false;
+      openBtn.dataset.href = r.pdf;
+    } else {
+      openBtn.disabled = true;
+      openBtn.dataset.href = "";
+    }
+  }
+
+  // 版本卡片
   document.getElementById("resumeTimeline").innerHTML =
-    PORTFOLIO_DATA.resumes.map(x => `<button class="resume-version ${x.id === id ? "active" : ""}" data-resume="${esc(x.id)}"><strong>${esc(x.label)}</strong>${x.latest ? '<span class="latest">最新</span>' : ""}<small>${esc(x.intro)}</small></button>`).join("");
+    PORTFOLIO_DATA.resumes.map(x => `<button class="cv-version ${x.id === id ? "active" : ""}" data-resume="${esc(x.id)}"><span class="cv-v-top"><strong>${esc(x.label)}</strong>${x.latest ? '<span class="latest">最新</span>' : ""}</span><span class="cv-v-intro">${esc(x.intro)}</span></button>`).join("");
 }
 
 // 关于页：联系方式列表

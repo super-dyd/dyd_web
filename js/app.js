@@ -110,7 +110,10 @@ document.addEventListener("click", e => {
   const proj = e.target.closest("[data-project]");
   if (proj) {
     const p = PORTFOLIO_DATA.projects.find(x => x.id === proj.dataset.project);
-    if (p) openProjectModal(p);
+    if (p) {
+      if (p.locked) toast("暂未开放");
+      else openProjectModal(p);
+    }
     return;
   }
 
@@ -160,6 +163,16 @@ document.getElementById("headerDownload").addEventListener("click", () => {
 
 // 简历区下载按钮
 document.getElementById("resumeDownload").addEventListener("click", fileDownload);
+
+// 简历区「新窗口打开」按钮：在新标签完整查看 PDF
+document.getElementById("resumeOpen").addEventListener("click", () => {
+  const href = document.getElementById("resumeOpen").dataset.href;
+  if (!href) {
+    toast("请先放入真实 PDF 简历。");
+    return;
+  }
+  window.open(href, "_blank", "noopener");
+});
 
 // 浮层关闭按钮
 document.getElementById("modalClose").addEventListener("click", closeModal);

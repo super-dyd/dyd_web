@@ -42,6 +42,7 @@ const PORTFOLIO_DATA = {
     },
     {
       id: "xinghuan",
+      locked: true,
       challenge: 1,
       title: "星环算力平台调度",
       summary: "面向多租户工作流的算力资源调度系统，关注资源约束、任务执行与收益。",
@@ -57,6 +58,7 @@ const PORTFOLIO_DATA = {
     },
     {
       id: "microgrid",
+      locked: true,
       challenge: 1,
       title: "微电网优化调度模型",
       summary: "融合光伏预测、储能约束与分时电价，构建滚动优化的购电调度方案。",
@@ -72,6 +74,7 @@ const PORTFOLIO_DATA = {
     },
     {
       id: "virtual-lab",
+      locked: true,
       challenge: 1,
       title: "光电效应虚拟仿真实验",
       summary: "将物理实验转化为可交互、可观察、可评估的轻量化虚拟实验。",
@@ -87,6 +90,7 @@ const PORTFOLIO_DATA = {
     },
     {
       id: "edge-ai",
+      locked: true,
       challenge: 1,
       title: "端侧 AI 校园创新探索",
       summary: "面向教育与校园场景，探索低延迟、隐私友好的端侧智能应用。",
@@ -119,7 +123,7 @@ const PORTFOLIO_DATA = {
       ],
       image: "projects/portfolio/cover.webp",
       description: "一个纯静态的个人作品集门户：数据与结构分离，CSS 模块化，内置暗色模式、滚动动效、目录导航与附件预览下载，零构建即可部署上线。",
-      featured: true,
+      featured: false,
     },
   ],
 
@@ -321,30 +325,24 @@ const PORTFOLIO_DATA = {
     }
   ],
 
+  // 简历：真实 PDF 放在 files/ 下，填好 pdf 路径即整份内嵌展示。
+  // 未填 pdf 时显示完整 A4 占位图（images/resume-a4.svg），不会出现失效链接。
   resumes: [
     {
-      id: "2026.12",
-      label: "2026.12 最新版",
+      id: "2026.11",
+      label: "2026.11 实习版 · 最新",
       latest: true,
-      intro: "最新的个人简历，包含近期项目实践、竞赛经历与技能更新。",
+      intro: "近期更新版本，聚焦项目实践、竞赛经历与岗位匹配能力。",
       image: "",
-      pdf: "files/resume-2026-12.pdf",
+      pdf: "files/resume-2026-11.pdf",
     },
     {
-      id: "2025.06",
-      label: "2025.06 版",
+      id: "2026.06",
+      label: "2026.06 秋招版",
       latest: false,
-      intro: "更新部分项目经历与技能信息，保留阶段性成长记录。",
+      intro: "大二秋招时使用的版本，记录当时的项目与技能情况。",
       image: "",
-      pdf: "files/resume-2025-06.pdf",
-    },
-    {
-      id: "2024.08",
-      label: "2024.08 版",
-      latest: false,
-      intro: "早期版本简历，展示基础信息与初期项目经历。",
-      image: "",
-      pdf: "files/resume-2024-08.pdf",
+      pdf: "files/resume-2026-06.pdf",
     },
   ],
 

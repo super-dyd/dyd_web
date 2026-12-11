@@ -7,6 +7,7 @@
 <meta name="description" content="杜易达的个人作品集，展示项目实践、竞赛荣誉与简历。">
 <title>杜易达 · Personal Portfolio</title>
 <link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/resume.css">
 </head>
 <body>
 <header><div class="container nav">
@@ -29,7 +30,28 @@
 
 <section class="view" id="view-honors"><div class="page-intro"><div class="eyebrow">HONORS & AWARDS</div><h1>竞赛与荣誉</h1><p>每一次竞赛与实践，都是一次对知识边界的探索。以下条目为可编辑的展示数据，请按真实证书信息核对后发布。</p></div><div class="honor-page-list" id="allHonors"></div></section>
 
-<section class="view" id="view-resume"><div class="page-intro"><div class="eyebrow">CURRICULUM VITAE</div><h1>个人简历</h1><p>持续更新的个人经历与能力记录。选择不同版本，可切换对应的预览图、简介与 PDF 文件。</p></div><section class="surface"><div class="resume-layout"><div class="resume-visual"><img id="resumeImage" alt="当前版本简历预览"></div><div><div class="eyebrow" style="margin-bottom:12px">VERSION HISTORY</div><h2 id="resumeHeading" style="margin:0 0 8px;font-size:22px">2026.12 最新版</h2><p id="resumeIntro" style="font-size:13px;color:var(--muted);line-height:1.9;margin:0 0 18px"></p><div class="resume-timeline" id="resumeTimeline"></div></div></div><div class="resume-download"><span class="resume-state" id="resumeState">PDF 文件尚未添加，可稍后替换。</span><button class="download" id="resumeDownload">下载 PDF 简历 ↓</button></div></section><div class="about-card" style="margin-top:18px"><h3>如何替换简历文件</h3><p>将对应 PDF 放入 HTML 同级目录的 <code>files/</code> 文件夹，并在下方数据区修改对应版本的 <code>pdf</code> 路径。没有 PDF 时，页面会保留预览并给出提示，不会出现失效下载。</p></div></section>
+<section class="view" id="view-resume">
+  <div class="page-intro"><div class="eyebrow">CURRICULUM VITAE</div><h1>个人简历</h1><p>一页看懂我的经历与能力。完整简历直接呈现在下方，可在线翻阅或下载保存。</p></div>
+  <div class="cv-stage">
+    <!-- 简历主体：有 PDF 时 iframe 整份内嵌；无 PDF 时显示完整 A4 占位图 -->
+    <div class="cv-viewer" id="cvViewer">
+      <div class="cv-loading" id="cvLoading">正在载入简历…</div>
+    </div>
+    <!-- 悬浮工具条：下载 / 新窗口打开 -->
+    <div class="cv-toolbar">
+      <span class="cv-state" id="resumeState">当前版本</span>
+      <div class="cv-actions">
+        <button type="button" class="cv-ghost-btn" id="resumeOpen" title="在新窗口打开完整简历">新窗口打开 ↗</button>
+        <button type="button" class="download" id="resumeDownload">下载 PDF ↓</button>
+      </div>
+    </div>
+    <!-- 版本历史 -->
+    <div class="cv-versions-wrap">
+      <div class="eyebrow">VERSION HISTORY</div>
+      <div class="cv-versions" id="resumeTimeline"></div>
+    </div>
+  </div>
+</section>
 
 <section class="view" id="view-about"><div class="page-intro"><div class="eyebrow">ABOUT ME</div><h1>关于我</h1><p>保持好奇，持续实践。让技术不止于概念，而是成为可以运行、可以验证、可以产生价值的作品。</p></div><div class="about-grid"><div class="about-card"><h3>你好，很高兴认识你。</h3><p>我是一名计算机专业学生，关注软件开发、算法设计、人工智能与系统工程。喜欢把复杂问题拆解成清晰的模块，再通过持续迭代把方案落地。</p><p>这里是个人作品集的展示模板。你可以在页面底部的数据配置区替换个人介绍、项目内容、荣誉信息、图片和联系方式。</p><h3 style="margin-top:25px">技术方向</h3><div class="skill-cloud"><span>C / C++</span><span>Python</span><span>Vue 3</span><span>FastAPI</span><span>算法与数据结构</span><span>优化建模</span><span>openEuler</span><span>openGauss</span></div></div><div class="about-card"><h3>联系与链接</h3><div id="contactList"></div><p style="font-size:11px">请在 HTML 底部的 PORTFOLIO_DATA.contact 中填写真实联系方式与个人主页链接。</p></div></div></section>
 </main>
