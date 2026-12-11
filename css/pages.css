@@ -297,3 +297,7 @@ body.dark .course-list span {
   .about-stats { grid-template-columns: 1fr 1fr }
   .skill-group { grid-template-columns: 1fr; gap: 4px }
 }
+
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.skill-tags span{font-size:10px;font-weight:600;color:#4f7a6d;background:#f4faf7;border:1px solid rgba(30,120,100,.1);padding:3px 8px;border-radius:99px}
+body.dark .skill-tags span{background:#142c26;border-color:rgba(110,200,170,.18);color:#9bd0bd}
