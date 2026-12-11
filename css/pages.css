@@ -1,0 +1,198 @@
+/* ==========================================================
+   pages.css — 独立页面：项目集、荣誉、简历、关于、页脚
+   ========================================================== */
+
+.detail {
+  justify-self:end;
+  border:1px solid #a6dfcf;
+  border-radius:99px;
+  color:#13876d;
+  font-size:11px;
+  font-weight:700;
+  padding:7px 12px;
+  background:#ffffff9c;
+  transition:.2s
+}
+
+.detail:hover {
+  background:#e2f8ef
+}
+
+/* ---- 8. 独立页面：项目集 / 荣誉 / 简历 / 关于 ---- */
+.page-intro {
+  padding:48px 0 28px
+}
+
+.page-intro .eyebrow {
+  margin-bottom:12px
+}
+
+.page-intro h1 {
+  font-size:clamp(32px,4vw,48px);
+  margin:0 0 10px;
+  letter-spacing:-1px
+}
+
+.page-intro p {
+  color:var(--muted);
+  line-height:1.8;
+  margin:0;
+  max-width:720px
+}
+
+.toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin:8px 0 20px;
+  flex-wrap:wrap
+}
+
+.filters {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap
+}
+
+.filter-btn {
+  border:1px solid var(--line);
+  background:#ffffffa6;
+  color:#55786f;
+  border-radius:99px;
+  padding:9px 15px;
+  font-size:12px;
+  transition:.2s
+}
+
+.filter-btn.active,.filter-btn:hover {
+  background:#0b9878;
+  color:white;
+  border-color:#0b9878
+}
+
+.search {
+  border:1px solid var(--line);
+  background:#ffffffbd;
+  border-radius:99px;
+  padding:10px 15px;
+  min-width:230px;
+  color:var(--ink);
+  outline:none
+}
+
+.search:focus {
+  border-color:#34bd9a;
+  box-shadow:0 0 0 3px #34bd9a20
+}
+
+.empty {
+  padding:50px 20px;
+  text-align:center;
+  color:#86a198;
+  background:#ffffff9c;
+  border:1px dashed var(--line);
+  border-radius:18px
+}
+
+.honor-page-list {
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:12px 28px;
+  box-shadow:var(--shadow)
+}
+
+.year-label {
+  font-size:13px;
+  color:#0c9a78;
+  font-weight:800;
+  letter-spacing:1px;
+  padding:20px 0 5px
+}
+
+.honor-detail {
+  border:0;
+  background:transparent;
+  color:#13876d;
+  font-weight:700;
+  font-size:12px
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:20px
+}
+
+.about-card {
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:28px;
+  box-shadow:var(--shadow)
+}
+
+.about-card h3 {
+  margin:0 0 13px;
+  font-size:18px
+}
+
+.about-card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9
+}
+
+.skill-cloud {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap
+}
+
+.skill-cloud span {
+  padding:8px 12px;
+  background:#e4f7ef;
+  color:#267f6d;
+  border-radius:99px;
+  font-size:11px;
+  font-weight:700
+}
+
+.contact-line {
+  display:flex;
+  justify-content:space-between;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+  font-size:13px
+}
+
+.contact-line:last-child {
+  border:0
+}
+
+footer {
+  padding:25px 0 32px;
+  text-align:center;
+  color:#8ca69e;
+  font-size:11px;
+  letter-spacing:.4px;
+  border-top:1px solid rgba(30,126,104,.08);
+  margin-top:30px
+}
+
+/* Refined interaction layer */
+.filter-btn {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  transition:color .24s ease,background-color .24s ease,border-color .24s ease,transform .24s cubic-bezier(.2,.75,.25,1),box-shadow .24s ease
+}
+
+.filter-btn:active {
+  transform:scale(.965)
+}
+
+.filter-btn.active {
+  box-shadow:0 5px 14px rgba(8,134,108,.18)
+}

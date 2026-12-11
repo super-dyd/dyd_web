@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2faf7">
+<meta name="description" content="光电效应虚拟仿真实验：将物理实验转化为可交互、可观察、可评估的轻量化虚拟实验。">
+<title>光电效应虚拟仿真实验 | 杜易达作品集</title>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../../css/main.css">
+<link rel="stylesheet" href="../../css/detail.css">
+<link rel="stylesheet" href="../../css/reveal.css">
+</head>
+<body class="detail-page">
+<header><div class="container nav">
+  <a class="brand" href="../../index.html"><span class="brand-mark">↗</span>杜易达 <small>PORTFOLIO</small></a>
+  <a class="detail-back" href="../../index.html#projects">← 返回作品集</a>
+</div></header>
+
+<main class="container">
+  <section class="case-hero">
+    <div class="reveal-group">
+      <div class="eyebrow reveal">PROJECT CASE STUDY · 2026</div>
+      <h1 class="reveal">光电效应虚拟仿真实验</h1>
+      <p class="case-slogan reveal">把抽象的物理实验，变成可调参数、可看现象、可采数据的交互式仿真。</p>
+      <div class="case-meta reveal">
+        <span>产品与开发</span>
+        <span>课程创新实践</span>
+        <span>HTML · JavaScript</span>
+        <!-- TODO: 替换为真实链接 -->
+        <a class="secondary-btn" href="#" title="链接待补充">在线体验</a>
+      </div>
+    </div>
+    <figure class="case-cover reveal" data-reveal="blur">
+      <div class="browser-bar"><i></i><i></i><i></i><b>virtual-lab</b></div>
+      <img src="cover.svg" alt="光电效应虚拟仿真实验封面">
+    </figure>
+  </section>
+
+  <div class="case-layout">
+    <aside class="toc-col"><nav class="toc" id="toc" aria-label="目录"></nav></aside>
+
+    <article class="case">
+      <section class="case-section" id="why">
+        <h2 data-toc="背景与痛点"><span class="num">01</span>背景与痛点</h2>
+        <p class="case-lead reveal">光电效应是理解「光的量子性」的关键实验，但真实实验门槛高、现象快、难以反复观察。</p>
+        <div class="pain-grid reveal-group">
+          <div class="pain-card reveal">
+            <span class="tag">痛点一 · 难观察</span>
+            <h4>现象稍纵即逝</h4>
+            <p>光电流随光强、频率的变化转瞬即逝，真实实验里学生很难看清规律。</p>
+          </div>
+          <div class="pain-card reveal">
+            <span class="tag">痛点二 · 难重复</span>
+            <h4>设备与环境受限</h4>
+            <p>不是每个学生都能随时进实验室，反复调节参数成本很高。</p>
+          </div>
+          <div class="pain-card reveal">
+            <span class="tag">痛点三 · 难评估</span>
+            <h4>过程不可量化</h4>
+            <p>传统实验只看结论，缺少对「操作过程」与「数据理解」的过程性评估。</p>
+          </div>
+        </div>
+        <p class="reveal">答案是<strong>轻量化虚拟仿真</strong>：把实验搬进浏览器，参数可调、现象即时、数据可采，让理解发生在反复操作里。</p>
+      </section>
+
+      <section class="case-section" id="how">
+        <h2 data-toc="核心机制"><span class="num">02</span>核心机制：参数 → 现象 → 数据</h2>
+        <p class="case-lead reveal">围绕「参数调节 → 现象呈现 → 数据采集」这条主线组织交互。</p>
+        <div class="flow reveal-group">
+          <div class="flow-step reveal"><span class="step-no">STEP 1</span><h4>调节参数</h4><p>入射光频率、光强、加速电压</p></div>
+          <div class="flow-step reveal"><span class="step-no">STEP 2</span><h4>观察现象</h4><p>光电流变化、截止频率、饱和电流</p></div>
+          <div class="flow-step reveal"><span class="step-no">STEP 3</span><h4>采集数据</h4><p>记录电流-电压曲线、阈值</p></div>
+          <div class="flow-step reveal"><span class="step-no">STEP 4</span><h4>验证规律</h4><p>比对光电方程，理解量子性</p></div>
+        </div>
+        <p class="reveal">背后的物理模型是爱因斯坦光电方程：<strong>E<sub>k</sub> = hν − W</strong>。仿真把「截止频率」「饱和电流随光强」等规律，映射为参数与现象之间的确定关系，让每一步操作都有可预期的反馈。</p>
+      </section>
+
+      <section class="case-section" id="tech">
+        <h2 data-toc="技术选型"><span class="num">03</span>技术选型</h2>
+        <div class="choice-grid reveal-group">
+          <div class="choice-card reveal">
+            <h4>原生 HTML / JS / CSS</h4>
+            <div class="pick">为什么选它</div>
+            <p>无框架、无构建，打开即用，方便部署到教学环境；用 Canvas/SVG 绘制实验装置与曲线，交互即时反馈。</p>
+          </div>
+          <div class="choice-card reveal">
+            <h4>交互可视化</h4>
+            <div class="pick">为什么选它</div>
+            <p>把物理量变化做成可见的曲线与动画，让「规律」从抽象公式变成可拖拽、可观察的过程。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="challenge">
+        <h2 data-toc="难点攻克"><span class="num">04</span>技术难点与解决</h2>
+        <div class="challenge reveal">
+          <div class="ch-label">难点 01 · 物理规律的交互映射</div>
+          <h4>如何让每个参数的变化都「符合物理」？</h4>
+          <p>难点在于把连续物理量离散到交互参数上，同时保证现象不「失真」。我把光电方程拆成可计算的映射关系，参数变化时重算并更新曲线，用统一的模型函数驱动，避免出现违反物理的「穿帮」现象。</p>
+        </div>
+        <div class="challenge reveal">
+          <div class="ch-label">难点 02 · 实时响应与性能</div>
+          <h4>拖拽参数时，曲线要跟手。</h4>
+          <p>拖动滑块会高频触发重算与重绘。我通过节流与「只重绘变化的部分」降低开销，让交互保持顺滑，同时避免在低性能设备上卡顿。</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="result">
+        <h2 data-toc="成果与复盘"><span class="num">05</span>成果与复盘</h2>
+        <!-- 以下为示例数据，请替换为真实数值 -->
+        <div class="stats reveal-group">
+          <div class="stat reveal"><div class="num">4</div><div class="label">可调核心参数</div></div>
+          <div class="stat reveal"><div class="num">1</div><div class="label">光电方程模型</div></div>
+          <div class="stat reveal"><div class="num">0</div><div class="label">外部依赖</div></div>
+        </div>
+        <div class="reflect reveal" style="margin-top:22px">
+          <h4>如果重做一次，我会这样优化</h4>
+          <p>当前更侧重「现象演示」，对「过程性评估」支持还不够。若重做，我会加入操作记录与自动评分，让系统能判断学生是否真正理解「截止频率与逸出功的关系」，把虚拟实验从「看」升级为「练」。</p>
+        </div>
+      </section>
+    </article>
+  </div>
+
+  <nav class="case-nav reveal">
+    <a class="case-prev" href="../microgrid/index.html">
+      <span class="dir">上一篇</span>
+      <span class="title">微电网优化调度模型</span>
+    </a>
+    <a class="case-back" href="../../index.html#projects">← 返回项目列表</a>
+    <a class="case-next" href="../edge-ai/index.html">
+      <span class="dir">下一篇</span>
+      <span class="title">端侧 AI 校园创新探索</span>
+    </a>
+  </nav>
+</main>
+
+<footer>© 2026 杜易达 · 计算机专业 | 探索 · 创新 · 未来</footer>
+
+<script src="../../js/reveal.js"></script>
+<script src="../../js/toc.js"></script>
+</body>
+</html>

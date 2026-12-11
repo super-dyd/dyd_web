@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2faf7">
+<meta name="description" content="星环算力平台调度：面向多租户工作流的算力资源调度系统，关注资源约束、任务执行与收益。">
+<title>星环算力平台调度 | 杜易达作品集</title>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../../css/main.css">
+<link rel="stylesheet" href="../../css/detail.css">
+<link rel="stylesheet" href="../../css/reveal.css">
+</head>
+<body class="detail-page">
+<header><div class="container nav">
+  <a class="brand" href="../../index.html"><span class="brand-mark">↗</span>杜易达 <small>PORTFOLIO</small></a>
+  <a class="detail-back" href="../../index.html#projects">← 返回作品集</a>
+</div></header>
+
+<main class="container">
+  <section class="case-hero">
+    <div class="reveal-group">
+      <div class="eyebrow reveal">PROJECT CASE STUDY · 2026</div>
+      <h1 class="reveal">星环算力平台调度</h1>
+      <p class="case-slogan reveal">面向多租户工作流的算力调度，在资源约束、任务依赖与平台收益之间求取平衡。</p>
+      <div class="case-meta reveal">
+        <span>算法与系统</span>
+        <span>数据结构课程设计</span>
+        <span>C++</span>
+        <!-- TODO: 替换为真实链接 -->
+        <a class="secondary-btn" href="#" title="链接待补充">查看源码</a>
+        <a class="secondary-btn" href="#" title="链接待补充">项目报告</a>
+      </div>
+    </div>
+    <figure class="case-cover reveal" data-reveal="blur">
+      <div class="browser-bar"><i></i><i></i><i></i><b>scheduler</b></div>
+      <img src="cover.svg" alt="星环算力平台调度封面">
+    </figure>
+  </section>
+
+  <div class="case-layout">
+    <aside class="toc-col"><nav class="toc" id="toc" aria-label="目录"></nav></aside>
+
+    <article class="case">
+      <section class="case-section" id="why">
+        <h2 data-toc="背景与痛点"><span class="num">01</span>背景与痛点</h2>
+        <p class="case-lead reveal">一个算力平台面对的不是单个任务，而是多租户、多机房、持续到达的工作流。调度器要在有限资源上，同时满足配额、依赖与收益三重约束。</p>
+        <div class="pain-grid reveal-group">
+          <div class="pain-card reveal">
+            <span class="tag">痛点一 · 资源有限</span>
+            <h4>配额约束下的资源分配</h4>
+            <p>每个租户有资源配额，任务不能无限制抢占；调度要在配额内做最优分配。</p>
+          </div>
+          <div class="pain-card reveal">
+            <span class="tag">痛点二 · 任务依赖</span>
+            <h4>工作流存在先后关系</h4>
+            <p>任务之间存在依赖，必须先完成前置任务才能执行后续，调度必须保证顺序正确。</p>
+          </div>
+          <div class="pain-card reveal">
+            <span class="tag">痛点三 · 收益与审计</span>
+            <h4>平台要算得清账</h4>
+            <p>调度不仅要把任务跑起来，还要最大化收益，并保证账目与审计记录一致。</p>
+          </div>
+        </div>
+        <p class="reveal">于是问题被抽象为：<strong>一个带资源约束、依赖约束的在线调度问题</strong>——任务持续到达，调度器在线做出决策，尽可能逼近离线最优。</p>
+      </section>
+
+      <section class="case-section" id="how">
+        <h2 data-toc="核心机制"><span class="num">02</span>核心机制：在线调度流程</h2>
+        <p class="case-lead reveal">每个任务从进入到结算，经历五个阶段；调度决策发生在「排队」与「分配」之间。</p>
+        <div class="flow reveal-group">
+          <div class="flow-step reveal"><span class="step-no">STEP 1</span><h4>任务到达</h4><p>租户提交任务，附带资源需求与依赖</p></div>
+          <div class="flow-step reveal"><span class="step-no">STEP 2</span><h4>依赖检查</h4><p>拓扑判断前置任务是否完成</p></div>
+          <div class="flow-step reveal"><span class="step-no">STEP 3</span><h4>调度决策</h4><p>按优先级与策略选出就绪任务</p></div>
+          <div class="flow-step reveal"><span class="step-no">STEP 4</span><h4>资源分配</h4><p>在配额内分配机房与算力</p></div>
+          <div class="flow-step reveal"><span class="step-no">STEP 5</span><h4>结算审计</h4><p>记录收益与账目，保证一致</p></div>
+        </div>
+
+        <h3 class="reveal">核心数据结构</h3>
+        <div class="arch reveal">
+          <div class="arch-layer">
+            <h4>就绪队列 · 优先队列</h4>
+            <div class="arch-items"><span class="arch-item">堆维护优先级</span><span class="arch-item">O(log n) 取出最优任务</span></div>
+          </div>
+          <div class="arch-layer">
+            <h4>依赖关系 · 拓扑结构</h4>
+            <div class="arch-items"><span class="arch-item">入度表</span><span class="arch-item">完成即释放后继</span></div>
+          </div>
+          <div class="arch-layer">
+            <h4>资源映射 · 哈希表</h4>
+            <div class="arch-items"><span class="arch-item">机房资源</span><span class="arch-item">租户配额</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="tech">
+        <h2 data-toc="技术选型"><span class="num">03</span>技术选型</h2>
+        <div class="choice-grid reveal-group">
+          <div class="choice-card reveal">
+            <h4>C++</h4>
+            <div class="pick">为什么选它</div>
+            <p>调度是性能关键路径，C++ 的手动内存管理与 STL 容器能在高频调度中保持低开销，同时锻炼对底层数据结构的掌控。</p>
+          </div>
+          <div class="choice-card reveal">
+            <h4>数据结构优先</h4>
+            <div class="pick">为什么选它</div>
+            <p>用优先队列、哈希表、拓扑排序这些经典结构组织调度逻辑，让「复杂度」从代码里被数据结构本身消化。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="challenge">
+        <h2 data-toc="难点攻克"><span class="num">04</span>技术难点与解决</h2>
+        <div class="challenge reveal">
+          <div class="ch-label">难点 01 · 在线 vs 离线</div>
+          <h4>看不到未来任务，如何让在线决策逼近最优？</h4>
+          <p>离线最优需要知道全部任务，而在线调度只能看到当前。我的做法是<strong>用可调的启发式策略</strong>（如优先级、剩余资源松弛度）做贪心决策，并把策略参数化，便于对比不同策略在同一批任务下的收益差距，从而评估在线策略的代价。</p>
+        </div>
+        <div class="challenge reveal">
+          <div class="ch-label">难点 02 · 依赖与配额协同</div>
+          <h4>依赖检查与资源分配要一起做对。</h4>
+          <p>任务「就绪」不等于「可执行」——还要资源配额放得下。我把依赖释放（拓扑）与资源检查解耦：先由拓扑结构决定「可调度集」，再由配额过滤出「可执行集」，两层职责清晰，避免把两类约束混在一起。</p>
+        </div>
+        <div class="challenge reveal">
+          <div class="ch-label">难点 03 · 正确性验证</div>
+          <h4>账目与审计记录必须一致。</h4>
+          <p>调度不仅要快，还要「算得对」。我通过构造边界用例（超配额、循环依赖、空队列）逐一验证，并让结算结果与审计记录可对账，确保收益数字经得起检查。</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="result">
+        <h2 data-toc="成果与复盘"><span class="num">05</span>成果与复盘</h2>
+        <!-- 以下为示例数据，请替换为真实数值 -->
+        <div class="stats reveal-group">
+          <div class="stat reveal"><div class="num">100%</div><div class="label">测试用例通过率</div></div>
+          <div class="stat reveal"><div class="num">3</div><div class="label">核心数据结构</div></div>
+          <div class="stat reveal"><div class="num">2+</div><div class="label">可调调度策略</div></div>
+        </div>
+        <div class="reflect reveal" style="margin-top:22px">
+          <h4>如果重做一次，我会这样优化</h4>
+          <p>当前收益模型相对简单，后续希望能引入更真实的定价（分时计费、抢占补偿），并把调度策略抽象成插件式接口，让不同算法可以热切换、公平对比。这会让「调度器」从一次课程设计，演变成一个可复用的实验平台。</p>
+        </div>
+      </section>
+    </article>
+  </div>
+
+  <nav class="case-nav reveal">
+    <a class="case-prev" href="../qingqiao/index.html">
+      <span class="dir">上一篇</span>
+      <span class="title">青桥 · 轻教学平台</span>
+    </a>
+    <a class="case-back" href="../../index.html#projects">← 返回项目列表</a>
+    <a class="case-next" href="../microgrid/index.html">
+      <span class="dir">下一篇</span>
+      <span class="title">微电网优化调度模型</span>
+    </a>
+  </nav>
+</main>
+
+<footer>© 2026 杜易达 · 计算机专业 | 探索 · 创新 · 未来</footer>
+
+<script src="../../js/reveal.js"></script>
+<script src="../../js/toc.js"></script>
+</body>
+</html>

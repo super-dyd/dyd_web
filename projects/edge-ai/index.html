@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2faf7">
+<meta name="description" content="端侧 AI 校园创新探索：面向教育与校园场景，探索低延迟、隐私友好的端侧智能应用。">
+<title>端侧 AI 校园创新探索 | 杜易达作品集</title>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../../css/main.css">
+<link rel="stylesheet" href="../../css/detail.css">
+<link rel="stylesheet" href="../../css/reveal.css">
+</head>
+<body class="detail-page">
+<header><div class="container nav">
+  <a class="brand" href="../../index.html"><span class="brand-mark">↗</span>杜易达 <small>PORTFOLIO</small></a>
+  <a class="detail-back" href="../../index.html#projects">← 返回作品集</a>
+</div></header>
+
+<main class="container">
+  <section class="case-hero">
+    <div class="reveal-group">
+      <div class="eyebrow reveal">PROJECT CASE STUDY · 2026</div>
+      <h1 class="reveal">端侧 AI 校园创新探索</h1>
+      <p class="case-slogan reveal">把智能放到离用户最近的设备上——低延迟、隐私友好、不依赖网络。</p>
+      <div class="case-meta reveal">
+        <span>人工智能</span>
+        <span>创新方向探索</span>
+        <span>端侧 AI · 嵌入式</span>
+        <!-- TODO: 替换为真实链接 -->
+        <a class="secondary-btn" href="#" title="链接待补充">了解方向</a>
+      </div>
+    </div>
+    <figure class="case-cover reveal" data-reveal="blur">
+      <div class="browser-bar"><i></i><i></i><i></i><b>edge-ai</b></div>
+      <img src="cover.svg" alt="端侧 AI 校园创新探索封面">
+    </figure>
+  </section>
+
+  <div class="case-layout">
+    <aside class="toc-col"><nav class="toc" id="toc" aria-label="目录"></nav></aside>
+
+    <article class="case">
+      <section class="case-section" id="why">
+        <h2 data-toc="背景与痛点"><span class="num">01</span>背景与痛点</h2>
+        <p class="case-lead reveal">校园里很多智能场景（考勤识别、实验安全提醒、学习姿态纠正），对「响应速度」和「数据隐私」都极其敏感。</p>
+        <div class="pain-grid reveal-group">
+          <div class="pain-card reveal">
+            <span class="tag">痛点一 · 延迟高</span>
+            <h4>云端往返带来等待</h4>
+            <p>识别类应用需要毫秒级响应，上传云端再返回，延迟与体验都打折。</p>
+          </div>
+          <div class="pain-card reveal">
+            <span class="tag">痛点二 · 隐私敏感</span>
+            <h4>人脸与行为数据不宜外传</h4>
+            <p>学生数据一旦上传云端，隐私风险显著上升，本地处理更稳妥。</p>
+          </div>
+          <div class="pain-card reveal">
+            <span class="tag">痛点三 · 网络依赖</span>
+            <h4>弱网环境不可靠</h4>
+            <p>实验室、偏远教室网络不稳定，关键功能不该被网络绑架。</p>
+          </div>
+        </div>
+        <p class="reveal">方向由此清晰：<strong>把推理放到端侧</strong>，数据不出设备，功能不依赖网络，同时保住实时性。</p>
+      </section>
+
+      <section class="case-section" id="how">
+        <h2 data-toc="核心方案"><span class="num">02</span>核心方案：端侧推理闭环</h2>
+        <p class="case-lead reveal">从「采集」到「反馈」都在本地完成，形成低延迟、隐私友好的闭环。</p>
+        <div class="flow reveal-group">
+          <div class="flow-step reveal"><span class="step-no">STEP 1</span><h4>本地采集</h4><p>摄像头 / 传感器就地采集</p></div>
+          <div class="flow-step reveal"><span class="step-no">STEP 2</span><h4>端侧推理</h4><p>轻量模型在设备上运行</p></div>
+          <div class="flow-step reveal"><span class="step-no">STEP 3</span><h4>即时反馈</h4><p>毫秒级返回结果或提醒</p></div>
+          <div class="flow-step reveal"><span class="step-no">STEP 4</span><h4>数据不出设备</h4><p>原始数据本地处理，仅上传必要结论</p></div>
+        </div>
+      </section>
+
+      <section class="case-section" id="tech">
+        <h2 data-toc="技术路线"><span class="num">03</span>技术路线</h2>
+        <div class="choice-grid reveal-group">
+          <div class="choice-card reveal">
+            <h4>轻量化模型</h4>
+            <div class="pick">为什么选它</div>
+            <p>通过剪枝、量化等手段把模型压缩到端侧可运行，用精度换延迟与功耗，是端侧 AI 的核心工程手段。</p>
+          </div>
+          <div class="choice-card reveal">
+            <h4>嵌入式推理</h4>
+            <div class="pick">为什么选它</div>
+            <p>针对具体硬件做推理优化，让模型在算力受限的设备上也能跑到「可用」的帧率。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="challenge">
+        <h2 data-toc="难点攻克"><span class="num">04</span>难点与取舍</h2>
+        <div class="challenge reveal">
+          <div class="ch-label">难点 01 · 算力受限</div>
+          <h4>端侧设备算力远不如云端，模型怎么放得下？</h4>
+          <p>核心矛盾是「精度」与「体积/速度」的取舍。思路是从小模型出发，先验证功能跑通，再通过量化、剪枝逐步压缩，把「能不能跑」和「跑得好不好」分开解决。</p>
+        </div>
+        <div class="challenge reveal">
+          <div class="ch-label">难点 02 · 隐私与效果的平衡</div>
+          <h4>数据不出设备，如何验证与迭代效果？</h4>
+          <p>端侧方案让数据留在本地，但也给「效果验证」带来困难。折中做法是：本地只上传脱敏后的统计信息或明确授权的样本，既保护隐私，又保留可迭代的反馈通道。</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="result">
+        <h2 data-toc="成果与复盘"><span class="num">05</span>成果与复盘</h2>
+        <p class="reveal">这是一个方向探索类条目，重点在于把「端侧 AI 进校园」的场景与工程取舍讲清楚，为后续落地具体应用做准备。</p>
+        <div class="reflect reveal">
+          <h4>如果继续推进，我会这样落地</h4>
+          <p>先选一个高频、隐私敏感、低延迟的单点场景（如实验安全提醒）做最小验证，跑通「采集 → 端侧推理 → 反馈」的闭环，再逐步扩展。避免一上来就做泛化的大而全方案，用单点验证换取对端侧 AI 工程边界的真实理解。</p>
+        </div>
+      </section>
+    </article>
+  </div>
+
+  <nav class="case-nav reveal">
+    <a class="case-prev" href="../virtual-lab/index.html">
+      <span class="dir">上一篇</span>
+      <span class="title">光电效应虚拟仿真实验</span>
+    </a>
+    <a class="case-back" href="../../index.html#projects">← 返回项目列表</a>
+    <span aria-hidden="true"></span>
+  </nav>
+</main>
+
+<footer>© 2026 杜易达 · 计算机专业 | 探索 · 创新 · 未来</footer>
+
+<script src="../../js/reveal.js"></script>
+<script src="../../js/toc.js"></script>
+</body>
+</html>

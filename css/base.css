@@ -1,0 +1,75 @@
+/* ==========================================================
+   base.css — 主题变量与基础样式
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap');
+
+/* ---- 1. 主题变量：颜色、阴影、页面最大宽度 ---- */
+:root {
+  --ink:#123d38;
+  --green:#07866c;
+  --green2:#23b995;
+  --mint:#dff8ef;
+  --muted:#6d8983;
+  --line:rgba(25,127,105,.13);
+  --glass:rgba(255,255,255,.82);
+  --shadow:0 12px 34px rgba(22,105,84,.09);
+  --max:1280px;
+  --paper:#f8fcfa
+}
+
+* {
+  box-sizing:border-box
+}
+
+html {
+  scroll-behavior:smooth
+}
+
+body {
+  margin:0;
+  color:var(--ink);
+  font-family:"DM Sans","Noto Sans SC",sans-serif;
+  background:radial-gradient(ellipse at 82% 5%,#d8f8ef 0,transparent 34%),radial-gradient(ellipse at 8% 38%,#e6f7f2 0,transparent 28%),linear-gradient(180deg,#f8fcfa,#f1faf6 52%,#f9fcfb);
+  overflow-x:hidden;
+  transition:background .35s,color .35s
+}
+
+a {
+  color:inherit;
+  text-decoration:none
+}
+
+button,input {
+  font:inherit
+}
+
+button {
+  cursor:pointer
+}
+
+.container {
+  width:min(var(--max),calc(100% - 64px));
+  margin:auto
+}
+
+/* ---- 2. 视图切换：单页切换的显示/隐藏与入场动画 ---- */
+.view {
+  display:none;
+  animation:pageIn .5s cubic-bezier(.2,.75,.25,1)
+}
+
+.view.active {
+  display:block
+}
+
+@keyframes pageIn {
+  from {
+    opacity:0;
+    transform:translateY(9px)
+  }
+  to {
+    opacity:1;
+    transform:none
+  }
+}

@@ -1,0 +1,130 @@
+/* ==========================================================
+   nav.css — 顶部导航、品牌、主题切换、手机菜单
+   ========================================================== */
+
+header {
+  height:78px;
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:rgba(250,255,252,.82);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(27,133,108,.09)
+}
+
+.nav {
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:.3px
+}
+
+.brand-mark {
+  width:39px;
+  height:39px;
+  border-radius:14px;
+  background:linear-gradient(145deg,#29c5a0,#07836e);
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:21px;
+  box-shadow:0 7px 18px #07866c35;
+  transform:rotate(-7deg)
+}
+
+.brand small {
+  font-size:10px;
+  letter-spacing:2px;
+  color:#91aaa2;
+  font-weight:700;
+  margin-left:3px
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:36px
+}
+
+.nav-links button {
+  font-size:14px;
+  color:#486d64;
+  padding:28px 0 23px;
+  position:relative;
+  transition:.2s;
+  border:0;
+  background:none
+}
+
+.nav-links button:hover,.nav-links button.active {
+  color:var(--green);
+  font-weight:700
+}
+
+.nav-links button.active:after {
+  content:"";
+  position:absolute;
+  bottom:14px;
+  left:0;
+  right:0;
+  height:3px;
+  border-radius:9px;
+  background:linear-gradient(90deg,#1bc39b,#07866c)
+}
+
+.nav-actions {
+  display:flex;
+  align-items:center;
+  gap:12px
+}
+
+.download,.primary-btn {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 18px;
+  border-radius:99px;
+  background:linear-gradient(120deg,#0b9d7d,#08775f);
+  color:white;
+  font-size:13px;
+  font-weight:700;
+  box-shadow:0 8px 18px #087e6828;
+  transition:.25s;
+  border:0
+}
+
+.download:hover,.primary-btn:hover {
+  transform:translateY(-2px);
+  box-shadow:0 12px 22px #087e6838
+}
+
+.theme-toggle,.menu-toggle {
+  border:0;
+  background:transparent;
+  color:#537a70;
+  font-size:21px;
+  width:38px;
+  height:38px;
+  border-radius:50%
+}
+
+.theme-toggle:hover,.menu-toggle:hover {
+  background:#e5f6ef
+}
+
+.menu-toggle {
+  display:none
+}
+
+.nav-links button {
+  transition:color .22s ease,background-color .22s ease
+}

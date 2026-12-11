@@ -1,0 +1,48 @@
+/* ==========================================================
+   dark.css — 暗色模式
+   ========================================================== */
+
+/* ---- 10. 暗色模式 ---- */
+body.dark {
+  --ink:#e1f4ed;
+  --muted:#a2c2b8;
+  --line:rgba(145,220,195,.15);
+  --glass:rgba(17,50,46,.86);
+  --paper:#102c28;
+  background:radial-gradient(ellipse at 82% 5%,#174d42 0,transparent 34%),linear-gradient(180deg,#102c28,#0c211f)
+}
+
+body.dark header {
+  background:rgba(12,37,33,.88)
+}
+
+body.dark .hero:before {
+  filter:brightness(.7)
+}
+
+body.dark .hero h1 {
+  color:#103c37
+}
+
+body.dark .surface,body.dark .project-card,body.dark .about-card {
+  box-shadow:0 12px 34px #061b183d
+}
+
+body.dark .search {
+  background:#163c35;
+  color:#e1f4ed
+}
+
+body.dark .filter-btn {
+  background:#163c35;
+  color:#b9d9ce
+}
+
+body.dark .filter-btn.active {
+  background:#0b9878;
+  color:white
+}
+
+body.dark .honor-page-list {
+  background:var(--glass)
+}

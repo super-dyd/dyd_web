@@ -1,0 +1,49 @@
+/* ==========================================================
+   reveal.css — 滚动入场动效层（可复用：主站 + 详情页）
+   用法：
+     - 给元素加 .reveal，进入视口时从下方轻微上移并淡入
+     - 变体：data-reveal="up"（默认）/ "left" / "right" / "scale" / "blur"
+     - 级联：把兄弟元素放进 .reveal-group，自动按 80ms 间隔依次入场
+     - 单独延迟：data-reveal-delay="200"（毫秒）
+   原则：
+     - 只过渡合成器属性 opacity / transform / filter，不触发重排
+     - 缓动统一 cubic-bezier(.22,1,.36,1)，时长 .7s，幅度克制
+     - 配合 html.js 类：无 JS 时元素保持可见，不出现永久隐藏
+   ========================================================== */
+
+/* 无 JS 时兜底：.reveal 保持可见（只有 html.js 才启用隐藏→显现） */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  filter: none;
+  transition:
+    opacity .7s cubic-bezier(.22, 1, .36, 1),
+    transform .7s cubic-bezier(.22, 1, .36, 1),
+    filter .7s cubic-bezier(.22, 1, .36, 1);
+  will-change: opacity, transform, filter;
+}
+
+/* 变体：左右滑入 / 缩放 / 模糊（幅度克制，避免横向溢出） */
+html.js .reveal[data-reveal="left"]  { transform: translateX(-26px); }
+html.js .reveal[data-reveal="right"] { transform: translateX(26px); }
+html.js .reveal[data-reveal="scale"] { transform: translateY(14px) scale(.95); }
+html.js .reveal[data-reveal="blur"]  { transform: translateY(18px); filter: blur(8px); }
+
+/* 进入视口后的最终态 */
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  will-change: auto;
+}
+
+/* 尊重系统「减少动态」：直接显示，不播动画 */
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}

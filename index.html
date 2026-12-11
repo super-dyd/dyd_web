@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2faf7">
+<meta name="description" content="杜易达的个人作品集，展示项目实践、竞赛荣誉与简历。">
+<title>杜易达 · Personal Portfolio</title>
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<header><div class="container nav">
+  <a class="brand" href="#" data-view="home"><span class="brand-mark">↗</span>杜易达 <small>PORTFOLIO</small></a>
+  <nav class="nav-links" id="navLinks" aria-label="主导航">
+    <button class="active" data-view="home">首页</button><button data-view="projects">项目集</button><button data-view="honors">竞赛与荣誉</button><button data-view="resume">简历</button><button data-view="about">关于我</button>
+  </nav>
+  <div class="nav-actions"><button class="download" id="headerDownload">下载简历 ↓</button><button class="theme-toggle" id="themeToggle" aria-label="切换深色模式">☼</button><button class="menu-toggle" id="menuToggle" aria-label="打开导航" aria-expanded="false">☰</button></div>
+</div></header>
+
+<main class="container">
+<section class="view active" id="view-home">
+  <div class="hero" id="hero"><div class="hero-copy"><div class="eyebrow">HELLO, I'M DU YIDA</div><h1>你好，我是<span>杜易达</span></h1><p>计算机专业 · 探索技术，创造价值<br>用代码解决真实问题，让想法成为可运行的作品。</p><div class="hero-cta"><button class="primary-btn" data-go="projects">了解更多 <span>→</span></button><button class="secondary-btn" data-go="about">关于我</button></div></div><div class="hero-note">BUILD · CREATE · EXPLORE</div></div>
+  <section class="section"><div class="section-head"><div class="section-title"><h2>精选项目</h2><span class="section-sub">用技术解决实际问题</span></div><button class="more" data-go="projects">查看全部项目 <span>→</span></button></div><div class="project-grid" id="featuredProjects"></div></section>
+  <div class="lower-grid"><section class="surface"><div class="section-head"><div class="section-title"><h2>竞赛与荣誉</h2><span class="section-sub">在实践中成长，在探索中前行</span></div><button class="more" data-go="honors">更多荣誉 <span>→</span></button></div><div class="honor-list" id="homeHonors"></div></section>
+  <section class="surface"><div class="section-head"><div class="section-title"><h2>我的简历</h2><span class="section-sub">不断进步，遇见更好的自己</span></div><button class="more" data-go="resume">完整简历 <span>→</span></button></div><div class="resume-layout"><div class="resume-visual"><img id="homeResumeImage" alt="简历视觉预览"></div><div class="resume-timeline" id="homeResumeTimeline"></div></div><div class="resume-download"><span class="resume-state" id="homeResumeState">当前：2026.12 最新版</span><button class="download" data-go="resume">查看简历 →</button></div></section></div>
+</section>
+
+<section class="view" id="view-projects"><div class="page-intro"><div class="eyebrow">SELECTED WORKS</div><h1>项目集</h1><p>从想法到实现，从课程实践到综合项目。这里记录我持续探索、构建与解决问题的过程。</p></div><div class="toolbar"><div class="filters" id="projectFilters"></div><input class="search" id="projectSearch" type="search" placeholder="搜索项目名称或技术标签…" aria-label="搜索项目"></div><div class="project-grid" id="allProjects"></div></section>
+
+<section class="view" id="view-honors"><div class="page-intro"><div class="eyebrow">HONORS & AWARDS</div><h1>竞赛与荣誉</h1><p>每一次竞赛与实践，都是一次对知识边界的探索。以下条目为可编辑的展示数据，请按真实证书信息核对后发布。</p></div><div class="honor-page-list" id="allHonors"></div></section>
+
+<section class="view" id="view-resume"><div class="page-intro"><div class="eyebrow">CURRICULUM VITAE</div><h1>个人简历</h1><p>持续更新的个人经历与能力记录。选择不同版本，可切换对应的预览图、简介与 PDF 文件。</p></div><section class="surface"><div class="resume-layout"><div class="resume-visual"><img id="resumeImage" alt="当前版本简历预览"></div><div><div class="eyebrow" style="margin-bottom:12px">VERSION HISTORY</div><h2 id="resumeHeading" style="margin:0 0 8px;font-size:22px">2026.12 最新版</h2><p id="resumeIntro" style="font-size:13px;color:var(--muted);line-height:1.9;margin:0 0 18px"></p><div class="resume-timeline" id="resumeTimeline"></div></div></div><div class="resume-download"><span class="resume-state" id="resumeState">PDF 文件尚未添加，可稍后替换。</span><button class="download" id="resumeDownload">下载 PDF 简历 ↓</button></div></section><div class="about-card" style="margin-top:18px"><h3>如何替换简历文件</h3><p>将对应 PDF 放入 HTML 同级目录的 <code>files/</code> 文件夹，并在下方数据区修改对应版本的 <code>pdf</code> 路径。没有 PDF 时，页面会保留预览并给出提示，不会出现失效下载。</p></div></section>
+
+<section class="view" id="view-about"><div class="page-intro"><div class="eyebrow">ABOUT ME</div><h1>关于我</h1><p>保持好奇，持续实践。让技术不止于概念，而是成为可以运行、可以验证、可以产生价值的作品。</p></div><div class="about-grid"><div class="about-card"><h3>你好，很高兴认识你。</h3><p>我是一名计算机专业学生，关注软件开发、算法设计、人工智能与系统工程。喜欢把复杂问题拆解成清晰的模块，再通过持续迭代把方案落地。</p><p>这里是个人作品集的展示模板。你可以在页面底部的数据配置区替换个人介绍、项目内容、荣誉信息、图片和联系方式。</p><h3 style="margin-top:25px">技术方向</h3><div class="skill-cloud"><span>C / C++</span><span>Python</span><span>Vue 3</span><span>FastAPI</span><span>算法与数据结构</span><span>优化建模</span><span>openEuler</span><span>openGauss</span></div></div><div class="about-card"><h3>联系与链接</h3><div id="contactList"></div><p style="font-size:11px">请在 HTML 底部的 PORTFOLIO_DATA.contact 中填写真实联系方式与个人主页链接。</p></div></div></section>
+</main>
+<footer>© 2026 杜易达 · 计算机专业 | 探索 · 创新 · 未来</footer>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><button class="modal-close" id="modalClose" aria-label="关闭">×</button><h3 id="modalTitle">详情</h3><div id="modalBody"></div></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

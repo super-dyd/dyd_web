@@ -1,0 +1,12 @@
+/* ==========================================================
+   样式总入口：按区域拆分，按下面顺序加载
+   base → nav → home → pages → modal → dark → responsive
+   ========================================================== */
+
+@import url("base.css");
+@import url("nav.css");
+@import url("home.css");
+@import url("pages.css");
+@import url("modal.css");
+@import url("dark.css");
+@import url("responsive.css");

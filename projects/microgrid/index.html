@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2faf7">
+<meta name="description" content="微电网优化调度模型：融合光伏预测、储能约束与分时电价，构建日前计划与实时结算协同的滚动优化购电方案。">
+<title>微电网优化调度模型 | 杜易达作品集</title>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../../css/main.css">
+<link rel="stylesheet" href="../../css/detail.css">
+<link rel="stylesheet" href="../../css/reveal.css">
+</head>
+<body class="detail-page">
+<header><div class="container nav">
+  <a class="brand" href="../../index.html"><span class="brand-mark">↗</span>杜易达 <small>PORTFOLIO</small></a>
+  <a class="detail-back" href="../../index.html#projects">← 返回作品集</a>
+</div></header>
+
+<main class="container">
+  <section class="case-hero">
+    <div class="reveal-group">
+      <div class="eyebrow reveal">PROJECT CASE STUDY · 2025</div>
+      <h1 class="reveal">微电网优化调度模型</h1>
+      <p class="case-slogan reveal">融合光伏预测、储能约束与分时电价，用「日前计划 + 实时结算」的滚动优化，把购电成本压到最低。</p>
+      <div class="case-meta reveal">
+        <span>算法与建模</span>
+        <span>数学建模项目</span>
+        <span>Python</span>
+        <!-- TODO: 替换为真实链接 -->
+        <a class="secondary-btn" href="#" title="链接待补充">查看论文</a>
+        <a class="secondary-btn" href="#" title="链接待补充">查看代码</a>
+      </div>
+    </div>
+    <figure class="case-cover reveal" data-reveal="blur">
+      <div class="browser-bar"><i></i><i></i><i></i><b>microgrid</b></div>
+      <img src="cover.svg" alt="微电网优化调度模型封面">
+    </figure>
+  </section>
+
+  <div class="case-layout">
+    <aside class="toc-col"><nav class="toc" id="toc" aria-label="目录"></nav></aside>
+
+    <article class="case">
+      <section class="case-section" id="why">
+        <h2 data-toc="背景与痛点"><span class="num">01</span>背景与痛点</h2>
+        <p class="case-lead reveal">一个含光伏与储能的微电网，每天都要回答同一个问题：今天从电网买多少电、储能怎么充放，才能在满足负荷的前提下把总费用降到最低？</p>
+        <div class="pain-grid reveal-group">
+          <div class="pain-card reveal">
+            <span class="tag">痛点一 · 光伏不确定</span>
+            <h4>出力预测存在误差</h4>
+            <p>日前计划的依据是预测值，实际出力会偏离，计划必须能滚动修正。</p>
+          </div>
+          <div class="pain-card reveal">
+            <span class="tag">痛点二 · 储能约束</span>
+            <h4>SOC 与充放电功率受限</h4>
+            <p>电池不能无限充放，SOC 有上下界，充放电有功率与转化效率约束。</p>
+          </div>
+          <div class="pain-card reveal">
+            <span class="tag">痛点三 · 电价波动</span>
+            <h4>分时电价 + 紧急购电</h4>
+            <p>分时电价下需择时购电；缺电时的紧急购电价格高达数倍，必须尽量避免。</p>
+          </div>
+        </div>
+        <p class="reveal">方案是<strong>双层滚动</strong>：先按日前预测做一次完整计划，再在实时阶段逐时修正偏差，把「计划」与「执行」的误差不断收敛。</p>
+      </section>
+
+      <section class="case-section" id="how">
+        <h2 data-toc="核心机制"><span class="num">02</span>核心机制：双层滚动优化</h2>
+        <p class="case-lead reveal">把问题建模为逐日滚动的线性规划（LP）：每天求解一次，把当天决策纳入全局约束。</p>
+        <div class="flow reveal-group">
+          <div class="flow-step reveal"><span class="step-no">STEP 1</span><h4>日前计划</h4><p>基于预测，规划次日购电与充放电</p></div>
+          <div class="flow-step reveal"><span class="step-no">STEP 2</span><h4>实时结算</h4><p>按实际出力，逐时修正偏差</p></div>
+          <div class="flow-step reveal"><span class="step-no">STEP 3</span><h4>滚动推进</h4><p>逐日滚动，把当天结果纳入次日</p></div>
+        </div>
+
+        <h3 class="reveal">关键约束与设定</h3>
+        <div class="arch reveal">
+          <div class="arch-layer">
+            <h4>储能系统</h4>
+            <div class="arch-items"><span class="arch-item">SOC 上下界</span><span class="arch-item">充放电功率限制</span><span class="arch-item">双向转化效率 η = 0.9</span></div>
+          </div>
+          <div class="arch-layer">
+            <h4>购电通道</h4>
+            <div class="arch-items"><span class="arch-item">计划购电</span><span class="arch-item">紧急购电（5 倍价）</span></div>
+          </div>
+          <div class="arch-layer">
+            <h4>评价窗口</h4>
+            <div class="arch-items"><span class="arch-item">预热期不计费</span><span class="arch-item">主评价期统计总费用</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="tech">
+        <h2 data-toc="技术选型"><span class="num">03</span>技术选型</h2>
+        <div class="choice-grid reveal-group">
+          <div class="choice-card reveal">
+            <h4>线性规划（LP）</h4>
+            <div class="pick">为什么选它</div>
+            <p>购电与充放电本质是带线性约束的资源分配问题，LP 建模直观、求解稳定，便于快速验证模型正确性。</p>
+          </div>
+          <div class="choice-card reveal">
+            <h4>Python</h4>
+            <div class="pick">为什么选它</div>
+            <p>借助成熟的优化建模与求解库，把精力集中在「建模」而非「造轮子」，迭代效率高。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="challenge">
+        <h2 data-toc="难点攻克"><span class="num">04</span>技术难点与解决</h2>
+        <div class="challenge reveal">
+          <div class="ch-label">难点 01 · 日前与实时协同</div>
+          <h4>计划错了怎么办？实时阶段如何平滑修正？</h4>
+          <p>日前计划建立在预测上，实时必然有偏差。我把「日前计划」与「实时结算」解耦为两层：日前给出基准，实时在基准上按实际出力做增量修正，避免推倒重来，也让滚动过程可解释、可追踪。</p>
+        </div>
+        <div class="challenge reveal">
+          <div class="ch-label">难点 02 · 紧急购电的触发</div>
+          <h4>5 倍价的紧急购电，什么情况下才该触发？</h4>
+          <p>紧急购电是「最后手段」，触发太早成本飙升、太晚可能断供。通过把紧急购电纳入同一 LP 目标函数，让求解器自动在「提前储能」与「事后紧急购电」之间权衡，而不是靠硬编码的 if-else 规则。</p>
+        </div>
+        <div class="challenge reveal">
+          <div class="ch-label">难点 03 · 终端 SOC 处理</div>
+          <h4>周期末的储能状态，要不要回到初始值？</h4>
+          <p>只有对「闭环」场景才要求 S(24) = S(0)；对更一般的自由终端场景，SOC 可以自由，这会影响调度决策。明确这一建模边界，是让结果可信的关键一步。</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="result">
+        <h2 data-toc="成果与复盘"><span class="num">05</span>成果与复盘</h2>
+        <!-- 以下为示例数据，请替换为真实数值 -->
+        <div class="stats reveal-group">
+          <div class="stat reveal"><div class="num">2773</div><div class="label">总费用（万元）</div></div>
+          <div class="stat reveal"><div class="num">0.9</div><div class="label">储能转化效率 η</div></div>
+          <div class="stat reveal"><div class="num">λ=1</div><div class="label">最优奖励系数</div></div>
+        </div>
+        <div class="reflect reveal" style="margin-top:22px">
+          <h4>如果重做一次，我会这样优化</h4>
+          <p>对储能状态奖励系数 λ 做了灵敏度分析，验证 λ=1 时总费用最低。若重做，我会进一步把光伏预测误差的分布显式建模，用鲁棒优化或随机优化替代确定性 LP，让「日前计划」对预测误差更有韧性。</p>
+        </div>
+      </section>
+    </article>
+  </div>
+
+  <nav class="case-nav reveal">
+    <a class="case-prev" href="../xinghuan/index.html">
+      <span class="dir">上一篇</span>
+      <span class="title">星环算力平台调度</span>
+    </a>
+    <a class="case-back" href="../../index.html#projects">← 返回项目列表</a>
+    <a class="case-next" href="../virtual-lab/index.html">
+      <span class="dir">下一篇</span>
+      <span class="title">光电效应虚拟仿真实验</span>
+    </a>
+  </nav>
+</main>
+
+<footer>© 2026 杜易达 · 计算机专业 | 探索 · 创新 · 未来</footer>
+
+<script src="../../js/reveal.js"></script>
+<script src="../../js/toc.js"></script>
+</body>
+</html>
