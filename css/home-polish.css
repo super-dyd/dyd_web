@@ -1,0 +1,217 @@
+/* ==========================================================
+   home-polish.css — 首页「竞赛与荣誉」「我的简历」两块润色
+   在 main.css 之后加载，覆盖 home.css 对应样式
+   目标：内容充实、层次清晰、填满空间、不空洞
+   ========================================================== */
+
+.lower-grid {
+  align-items: stretch
+}
+
+/* 两个 surface 用弹性列布局，让内容纵向铺满、消除底部空白 */
+.surface-honors,
+.surface-resume {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 26px
+}
+
+/* ===================== 竞赛与荣誉 ===================== */
+
+/* 概览统计条 */
+.honor-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 2px 0 14px
+}
+
+.honor-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 14px 8px;
+  border-radius: 13px;
+  background: linear-gradient(150deg, #f2faf7, #e7f4ee);
+  border: 1px solid rgba(30, 126, 104, .08);
+  overflow: hidden
+}
+
+.honor-stat:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(#5fd7b4, #12a581)
+}
+
+.honor-stat.hi {
+  background: linear-gradient(150deg, #fff7e8, #fdefd2);
+  border-color: rgba(220, 160, 60, .14)
+}
+
+.honor-stat.hi:before {
+  background: linear-gradient(#f5c76a, #e7a93b)
+}
+
+.honor-stat strong {
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -.5px;
+  color: #12866c
+}
+
+.honor-stat.hi strong { color: #d1902e }
+
+.honor-stat span {
+  font-size: 11px;
+  color: #7d9c92;
+  font-weight: 600
+}
+
+.honor-stat.hi span { color: #b89257 }
+
+/* 荣誉列表：撑开剩余空间，行距更舒展 */
+.surface-honors .honor-list {
+  flex: 1 1 auto
+}
+
+.surface-honors .honor-row {
+  padding: 13px 0
+}
+
+/* 底部结语：沉底 + 顶部细分割线 */
+.honor-note {
+  margin: 12px 0 0;
+  padding: 13px 15px 0;
+  border-top: 1px dashed rgba(30, 126, 104, .16);
+  font-size: 12px;
+  line-height: 1.75;
+  color: #6f9488;
+  position: relative;
+  padding-left: 24px
+}
+
+.honor-note:before {
+  content: "✦";
+  position: absolute;
+  left: 2px;
+  top: 13px;
+  color: #3fbf9b;
+  font-size: 12px
+}
+
+/* ===================== 我的简历 ===================== */
+
+/* 简历预览图：完整显示 A4、更高更醒目 */
+.surface-resume .resume-layout {
+  grid-template-columns: 38% 1fr;
+  gap: 18px;
+  align-items: stretch
+}
+
+.surface-resume .resume-visual {
+  min-height: 250px;
+  align-self: stretch;
+  background: linear-gradient(160deg, #eef8f3, #dcefe6);
+  border-radius: 14px;
+  padding: 10px
+}
+
+.surface-resume .resume-visual img {
+  width: 100%;
+  height: 100%;
+  min-height: 230px;
+  max-height: 300px;
+  object-fit: contain;
+  object-position: top center;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px -12px rgba(22, 105, 84, .45)
+}
+
+/* 版本时间线：撑开、纵向分布 */
+.surface-resume .resume-timeline {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px
+}
+
+/* 成绩查询快捷入口 */
+.home-cert-mini {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px
+}
+
+.hm-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #7d9c92;
+  letter-spacing: .3px
+}
+
+.hm-cert {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(30, 126, 104, .16);
+  background: #f6fcf9;
+  color: #2c7f6d;
+  border-radius: 99px;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .2s, background .2s, border-color .2s
+}
+
+.hm-cert:hover {
+  transform: translateY(-2px);
+  background: #e9f7f0;
+  border-color: var(--green2, #9fdcc9)
+}
+
+.hm-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2bc39a, #0a8f70)
+}
+
+/* ===================== 暗色模式 ===================== */
+body.dark .honor-stat { background: linear-gradient(150deg, #163b34, #12302b); border-color: rgba(145,220,195,.12) }
+body.dark .honor-stat strong { color: #6fd9b6 }
+body.dark .honor-stat span { color: #8fb8ac }
+body.dark .honor-stat.hi { background: linear-gradient(150deg, #3a2f1c, #2e2718); border-color: rgba(220,160,60,.16) }
+body.dark .honor-stat.hi strong { color: #f0c36a }
+body.dark .honor-stat.hi span { color: #c2a26a }
+body.dark .honor-note { color: #8fb8ac; border-top-color: rgba(145,220,195,.16) }
+body.dark .surface-resume .resume-visual { background: linear-gradient(160deg, #163b34, #10302a) }
+body.dark .hm-cert { background: #163b34; border-color: rgba(145,220,195,.18); color: #9bd0bd }
+body.dark .hm-cert:hover { background: #1c483e }
+
+/* ===================== 响应式 ===================== */
+@media (max-width: 900px) {
+  .surface-honors, .surface-resume { padding: 20px }
+}
+
+@media (max-width: 700px) {
+  .lower-grid { grid-template-columns: 1fr }
+  .surface-honors .honor-list { flex: 0 0 auto }
+  .home-cert-mini { margin-top: 12px }
+  .surface-resume .resume-visual img { max-height: 260px }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-cert { transition: none !important }
+}

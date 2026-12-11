@@ -68,9 +68,9 @@ function honorRow(h) {
   return `<div class="honor-row${national}"><span class="honor-icon">${honorIcon(h.type)}</span><div class="honor-main"><h3>${esc(h.title)}<span class="honor-badge ${badge}">${esc(h.result)}</span></h3><p>${esc(h.level)} · ${esc(h.roleType)} · ${esc(h.type)}</p></div><time class="honor-date">${esc(h.date)}</time><div class="honor-actions">${proof}<button class="detail" data-honor="${esc(h.id)}">详情 →</button></div></div>`;
 }
 
-// 简历预览图：有 image 用图片，否则用占位图
+// 首页简历预览图：统一用精致 A4 简历图，保持视觉一致
 function resumePreview(r) {
-  return r.image || svgArt("resume", "CURRICULUM VITAE · " + r.id);
+  return r.image || "images/resume-a4.svg";
 }
 
 // 首页：精选项目、最近荣誉、简历预览
@@ -81,13 +81,39 @@ function renderHome() {
 
   // 首页只放获奖项：国家级 > 企业级认证 > 校级 > 院赛，同级按时间新→旧
   const honorRank = (h) => /未获奖/.test(h.result) ? -1 : h.level === "国家级" ? 4 : h.level === "企业级" ? 3 : h.level === "校级" ? 2 : h.level === "院赛" ? 1 : 0;
-  document.getElementById("homeHonors").innerHTML =
-    [...PORTFOLIO_DATA.honors].filter((h) => honorRank(h) > 0).sort((a, b) => honorRank(b) - honorRank(a) || b.date.localeCompare(a.date)).slice(0, 3).map(honorRow).join("");
+  const won = PORTFOLIO_DATA.honors.filter((h) => honorRank(h) > 0)
+    .sort((a, b) => honorRank(b) - honorRank(a) || b.date.localeCompare(a.date));
 
-  document.getElementById("homeResumeImage").src = resumePreview(PORTFOLIO_DATA.resumes[0]);
+  // 荣誉概览统计（从数据自动计算，避免写死）
+  const total = PORTFOLIO_DATA.honors.length;
+  const national = PORTFOLIO_DATA.honors.filter(h => h.level === "国家级" && !/未获奖/.test(h.result)).length;
+  const stats = [
+    { n: total, label: "项经历", cls: "" },
+    { n: won.length, label: "项获奖", cls: "" },
+    { n: national, label: "项国家级", cls: "hi" },
+  ];
+  document.getElementById("homeHonorStats").innerHTML = stats.map(s =>
+    `<div class="honor-stat ${s.cls}"><strong>${s.n}</strong><span>${s.label}</span></div>`).join("");
+
+  document.getElementById("homeHonors").innerHTML = won.slice(0, 4).map(honorRow).join("");
+  const note = document.getElementById("homeHonorNote");
+  if (note) note.textContent = "从学科竞赛到专业认证，在一次次实践中拓宽能力的边界。";
+
+  // 首页简历预览用精致的真实感 A4 图（比通用 SVG 更贴近成品）
+  document.getElementById("homeResumeImage").src = "images/resume-a4.svg";
 
   document.getElementById("homeResumeTimeline").innerHTML =
     PORTFOLIO_DATA.resumes.map(r => `<button class="resume-version ${r.latest ? "active" : ""}" data-resume="${esc(r.id)}"><strong>${esc(r.label)}</strong>${r.latest ? '<span class="latest">最新</span>' : ""}<small>${esc(r.intro)}</small></button>`).join("");
+
+  // 首页简历区：成绩查询快捷入口（点击跳到简历页的成绩卡）
+  const certMini = document.getElementById("homeCertMini");
+  if (certMini) {
+    const certs = PORTFOLIO_DATA.certificates || [];
+    certMini.innerHTML = certs.length
+      ? `<span class="hm-label">成绩查询</span>` + certs.map(c =>
+          `<button class="hm-cert" data-go="resume" title="${esc(c.label)}"><span class="hm-dot"></span>${esc(c.label.replace("查看",""))}</button>`).join("")
+      : "";
+  }
 }
 
 // 当前项目分类筛选

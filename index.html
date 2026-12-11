@@ -7,6 +7,7 @@
 <meta name="description" content="杜易达的个人作品集，展示项目实践、竞赛荣誉与简历。">
 <title>杜易达 · Personal Portfolio</title>
 <link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/home-polish.css">
 <link rel="stylesheet" href="css/resume.css">
 </head>
 <body>
@@ -22,8 +23,9 @@
 <section class="view active" id="view-home">
   <div class="hero" id="hero"><div class="hero-copy"><div class="eyebrow">HELLO, I'M DU YIDA</div><h1>你好，我是<span>杜易达</span></h1><p>计算机专业 · 探索技术，创造价值<br>用代码解决真实问题，让想法成为可运行的作品。</p><div class="hero-cta"><button class="primary-btn" data-go="projects">了解更多 <span>→</span></button><button class="secondary-btn" data-go="about">关于我</button></div></div><div class="hero-note">BUILD · CREATE · EXPLORE</div></div>
   <section class="section"><div class="section-head"><div class="section-title"><h2>精选项目</h2><span class="section-sub">用技术解决实际问题</span></div><button class="more" data-go="projects">查看全部项目 <span>→</span></button></div><div class="project-grid" id="featuredProjects"></div></section>
-  <div class="lower-grid"><section class="surface"><div class="section-head"><div class="section-title"><h2>竞赛与荣誉</h2><span class="section-sub">在实践中成长，在探索中前行</span></div><button class="more" data-go="honors">更多荣誉 <span>→</span></button></div><div class="honor-list" id="homeHonors"></div></section>
-  <section class="surface"><div class="section-head"><div class="section-title"><h2>我的简历</h2><span class="section-sub">不断进步，遇见更好的自己</span></div><button class="more" data-go="resume">完整简历 <span>→</span></button></div><div class="resume-layout"><div class="resume-visual"><img id="homeResumeImage" alt="简历视觉预览"></div><div class="resume-timeline" id="homeResumeTimeline"></div></div><div class="resume-download"><span class="resume-state" id="homeResumeState">当前：2026.12 最新版</span><button class="download" data-go="resume">查看简历 →</button></div></section></div>
+  <div class="lower-grid">
+  <section class="surface surface-honors"><div class="section-head"><div class="section-title"><h2>竞赛与荣誉</h2><span class="section-sub">在实践中成长，在探索中前行</span></div><button class="more" data-go="honors">更多荣誉 <span>→</span></button></div><div class="honor-stats" id="homeHonorStats"></div><div class="honor-list" id="homeHonors"></div><p class="honor-note" id="homeHonorNote"></p></section>
+  <section class="surface surface-resume"><div class="section-head"><div class="section-title"><h2>我的简历</h2><span class="section-sub">不断进步，遇见更好的自己</span></div><button class="more" data-go="resume">完整简历 <span>→</span></button></div><div class="resume-layout"><div class="resume-visual"><img id="homeResumeImage" alt="简历视觉预览"></div><div class="resume-timeline" id="homeResumeTimeline"></div></div><div class="home-cert-mini" id="homeCertMini"></div><div class="resume-download"><span class="resume-state" id="homeResumeState">当前：2026.12 最新版</span><button class="download" data-go="resume">查看简历 →</button></div></section></div>
 </section>
 
 <section class="view" id="view-projects"><div class="page-intro"><div class="eyebrow">SELECTED WORKS</div><h1>项目集</h1><p>从想法到实现，从课程实践到综合项目。这里记录我持续探索、构建与解决问题的过程。</p></div><div class="toolbar"><div class="filters" id="projectFilters"></div><input class="search" id="projectSearch" type="search" placeholder="搜索项目名称或技术标签…" aria-label="搜索项目"></div><div class="project-grid" id="allProjects"></div></section>
@@ -54,7 +56,46 @@
   </div>
 </section>
 
-<section class="view" id="view-about"><div class="page-intro"><div class="eyebrow">ABOUT ME</div><h1>关于我</h1><p>保持好奇，持续实践。让技术不止于概念，而是成为可以运行、可以验证、可以产生价值的作品。</p></div><div class="about-grid"><div class="about-card"><h3>你好，很高兴认识你。</h3><p>我是一名计算机专业学生，关注软件开发、算法设计、人工智能与系统工程。喜欢把复杂问题拆解成清晰的模块，再通过持续迭代把方案落地。</p><p>这里是个人作品集的展示模板。你可以在页面底部的数据配置区替换个人介绍、项目内容、荣誉信息、图片和联系方式。</p><h3 style="margin-top:25px">技术方向</h3><div class="skill-cloud"><span>C / C++</span><span>Python</span><span>Vue 3</span><span>FastAPI</span><span>算法与数据结构</span><span>优化建模</span><span>openEuler</span><span>openGauss</span></div></div><div class="about-card"><h3>联系与链接</h3><div id="contactList"></div><p style="font-size:11px">请在 HTML 底部的 PORTFOLIO_DATA.contact 中填写真实联系方式与个人主页链接。</p></div></div></section>
+<section class="view" id="view-about">
+  <div class="page-intro"><div class="eyebrow">ABOUT ME</div><h1>关于我</h1><p>保持好奇，持续实践。让技术不止于概念，而是成为可以运行、可以验证、可以产生价值的作品。</p></div>
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>杜易达 · 计算机科学与技术</h3>
+      <p class="about-lead">深圳技术大学「华为鲲鹏班」2025 级本科生，河北高考 641 分，目前大二。绩点 4.18 / 4.5，专业排名第 1；线性代数满分，高等数学、离散数学、人工智能、C++ 均为 A+。</p>
+      <div class="about-stats">
+        <div><small>高考</small><strong>641</strong></div>
+        <div><small>绩点</small><strong>4.18 / 4.5</strong></div>
+        <div><small>专业排名</small><strong>第 1</strong></div>
+      </div>
+      <h3 class="about-sub">专业技能</h3>
+      <div class="skill-groups">
+        <div class="skill-group"><span>编程语言</span><p>熟练 C / C++、Python；数据结构与面向对象基础扎实。</p></div>
+        <div class="skill-group"><span>工程协作</span><p>熟练使用 Git 进行版本控制与团队协同开发。</p></div>
+        <div class="skill-group"><span>AI</span><p>机器学习、深度学习（PyTorch）、计算机视觉、大模型基础理论。</p></div>
+        <div class="skill-group"><span>系统与容器</span><p>熟悉 Linux、华为 openEuler；了解 Docker、iSula 容器与操作系统基础原理。</p></div>
+        <div class="skill-group"><span>数据库</span><p>熟悉 SQL / MySQL，了解华为 openGauss 的基础使用与运维。</p></div>
+        <div class="skill-group"><span>鲲鹏架构</span><p>了解应用性能调优与 x86 → ARM 软件迁移。</p></div>
+        <div class="skill-group"><span>Web / 嵌入式</span><p>了解 Web 前后端开发流程与 STM32 开发。</p></div>
+      </div>
+      <h3 class="about-sub">学生工作与社会实践</h3>
+      <div class="skill-groups">
+        <div class="skill-group"><span>学生工作</span><p>担任班级组织委员，责任心强，具备良好的沟通协调与团队组织能力。</p></div>
+        <div class="skill-group"><span>社会实践</span><p>累计志愿服务 110+ 小时，做事踏实严谨，执行力强。</p></div>
+        <div class="skill-group"><span>个人特质</span><p>学习能力突出，擅长快速自学新技术，愿意持续深耕计算机相关知识。</p></div>
+      </div>
+    </div>
+    <div class="about-card">
+      <h3>学业与课程</h3>
+      <div class="course-list">
+        <span>线性代数 · 满分</span><span>高等数学 · A+</span><span>离散数学 · A+</span><span>人工智能 · A+</span><span>C++ · A+</span>
+      </div>
+      <p class="about-contact-note">深圳技术大学 · 计算机科学与技术（华为鲲鹏班）· 2025 级本科</p>
+      <h3 class="about-sub">联系与链接</h3>
+      <div id="contactList"></div>
+      <p class="about-contact-note">欢迎交流项目、实习与竞赛合作。</p>
+    </div>
+  </div>
+</section>
 </main>
 <footer>© 2026 杜易达 · 计算机专业 | 探索 · 创新 · 未来</footer>
 
