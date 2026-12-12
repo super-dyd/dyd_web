@@ -4,7 +4,9 @@
 
 // 单张项目卡片（列表用）
 function projectCard(p) {
-  return `<article class="project-card${p.locked ? " is-locked" : ""}" data-project="${esc(p.id)}" tabindex="0" role="button" aria-label="查看项目：${esc(p.title)}"><img class="project-image" src="${esc(artForProject(p))}" alt="${esc(p.title)}" loading="lazy"><div class="project-content"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="tags">${p.tags.map((t, i) => `<span class="tag ${i === 1 ? "blue" : ""}">${esc(t)}</span>`).join("")}</div>${ratingStars(p.challenge)}<div class="project-bottom"><span>${esc(p.meta)} · ${esc(p.year)}</span><span class="project-link">查看项目 →</span></div></div></article>`;
+  const lockTag = p.locked ? '<span class="lock-flag">暂未开放</span>' : "";
+  const linkText = p.locked ? "暂未开放" : "查看项目 →";
+  return `<article class="project-card${p.locked ? " is-locked" : ""}" data-project="${esc(p.id)}" tabindex="0" role="button" aria-label="查看项目：${esc(p.title)}"><div class="card-media"><img class="project-image" src="${esc(artForProject(p))}" alt="${esc(p.title)}" loading="lazy">${lockTag}</div><div class="project-content"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="tags">${p.tags.map((t, i) => `<span class="tag ${i === 1 ? "blue" : ""}">${esc(t)}</span>`).join("")}</div>${ratingStars(p.challenge)}<div class="project-bottom"><span>${esc(p.meta)} · ${esc(p.year)}</span><span class="project-link">${linkText}</span></div></div></article>`;
 }
 
 // 项目预览浮层：只做结论展示，不滚动；完整内容在项目独立详情页

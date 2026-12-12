@@ -184,6 +184,8 @@ body.dark .case-figure .figure-placeholder strong { color: #8fbfae }
   margin-top: 44px
 }
 .case { min-width: 0 }
+/* grid/flex 子项默认 min-width:auto，会被内部 flex(TOC) 内容撑开导致整页横向溢出 */
+.toc-col { min-width: 0 }
 
 /* ---- 4. 悬浮目录 TOC ---- */
 .toc { position: sticky; top: 96px }
@@ -566,7 +568,8 @@ body.dark .detail-back { background: #163c35; color: #7fe0c4; border-color: #2a5
 
 /* ---- 16. 响应式 ---- */
 @media(max-width: 1100px) {
-  .case-layout { grid-template-columns: 1fr; gap: 0 }
+  .case-layout { grid-template-columns: minmax(0, 1fr); gap: 0 }
+  .toc-col, .toc { min-width: 0; max-width: 100% }
   .toc {
     position: sticky;
     top: 68px;
